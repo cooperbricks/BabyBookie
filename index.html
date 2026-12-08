@@ -263,7 +263,7 @@ function render(){
  $("len").innerHTML=lns.map((x,i)=>`<button type="button" class="ln${L!==null&&L>=x.a&&L<x.b?" on":""}" data-l="${i}"><span>${x.l}<small>${bl(count(b=>b.inch>=x.a&&b.inch<x.b))}</small></span><span class="o">${odds(x.p)}</span></button>`).join("");
  const wiN=bets.filter(b=>!known(b.name)).map(b=>b.name);
  $("nm").innerHTML=NAMES.map(([n,p])=>`<button type="button" class="ln${pick.name===n?" on":""}" data-n="${esc(n)}"><span>${esc(n)}<small>${bl(count(b=>b.name.toLowerCase()===n.toLowerCase()))}</small></span><span class="o">${odds(p)}</span></button>`).join("")
-  +`<button type="button" class="ln${pick.name===WRITE?" on":""}" data-n="${WRITE}"><span>Write-in<small>${wiN.length?esc([...new Set(wiN)].slice(0,4).join(", ")):"Type your own"}</small></span><span class="o">${odds(WRITE_P)}</span></button>`;
+  +`<button type="button" class="ln${pick.name===WRITE?" on":""}" data-n="${WRITE}"><span>Write-in<small>${wiN.length?bl(wiN.length):"Type your own"}</small></span><span class="o">${odds(WRITE_P)}</span></button>`;
  $("fdate").value=pick.date;$("fname").value=pick.name;$("wiBox").hidden=pick.name!==WRITE;
  const dd=days.find(x=>x.k===pick.date),wb=w!==null&&wts.find(x=>w>=x.a&&w<x.b),lb=L!==null&&lns.find(x=>L>=x.a&&L<x.b),nn=pick.name===WRITE?[0,WRITE_P]:NAMES.find(([n])=>n===pick.name);
  const rows=[["Date",st.legs.date,()=>pick.date==="later"?"Dec 23+":fmtD(pick.date),dd&&odds(dd.p)],["Weight",st.legs.weight,()=>Math.floor(w/16)+" lb "+(w%16)+" oz",wb&&odds(wb.p)],["Length",st.legs.length,()=>L+'"',lb&&odds(lb.p)],["Name",st.legs.name,()=>st.nm,nn&&odds(nn[1])]];
