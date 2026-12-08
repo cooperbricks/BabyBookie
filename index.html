@@ -145,7 +145,8 @@ summary::-webkit-details-marker{display:none}
 .tk .mh h2{margin:0;font-size:22px}
 .tk .mh h2 .cnt{display:inline-block;background:var(--gold);color:#1a1300;font:800 15px Barlow,sans-serif;border-radius:999px;padding:1px 9px;vertical-align:4px;margin-left:4px}
 .tk .mh p{color:var(--gold);font-weight:700}
-.tickets{display:block}
+.tk .tickets{padding:12px;background:var(--bg)}
+.tk .t{background:var(--panel2)}
 .btab{width:100%;border-collapse:collapse;font-size:15px}
 .btab th{color:var(--dim);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;text-align:left;padding:8px 10px;background:var(--panel2);position:sticky;top:0}
 .btab td{padding:9px 10px;border-top:1px solid var(--line);white-space:nowrap;font-weight:600}
@@ -320,10 +321,9 @@ function renderTickets(){
  $("tkh").textContent=result?"Leaderboard":"Open bets";$("tkn").textContent=list.length;
  $("tkp").textContent=`$${potN()*ENTRY} pot · ${potN()} in`;
  const sd=d=>d==="later"?"Dec 23+":parseK(d).toLocaleDateString("en-US",{month:"numeric",day:"numeric"});
- $("tickets").innerHTML=list.length?`<div class="scroll"><table class="btab"><thead><tr>${result?"<th class='rk'>#</th>":""}<th>Bettor</th><th>Date</th><th>Weight</th><th>Length</th><th>Name</th>${result?"<th class='pts'>Pts</th>":""}</tr></thead><tbody>`
-  +list.map((b,i)=>`<tr class="${b.key===me?"me":""}${win&&b===win?" win":""}">${result?`<td class="rk">${i+1}</td>`:""}<td class="who">${esc(b.who)}${b.in?'<span class="pdot" title="In the $5 pot">$</span>':""}</td><td>${esc(sd(b.date))}</td><td>${Math.floor(b.oz/16)}-${b.oz%16}</td><td>${esc(b.inch)}"</td><td class="nm">${esc(b.name)}</td>${result?`<td class="pts">${b.s.toFixed(1)}</td>`:""}</tr>`).join("")
-  +`</tbody></table></div><p class="legend"><span class="pdot">$</span> in the pot · weight in lb-oz${me?" · your slip is highlighted":""}${win?` · ${esc(win.who)} wins $${potN()*ENTRY}`:""}</p>`
-  :`<div class="empty" style="margin:12px">No bets yet. Be the first on the board.</div>`;
+ $("tickets").innerHTML=list.length?list.map((b,i)=>`<div class="t${b.key===me?" me":""}"><h3><span>${result?`${i+1}. `:""}${esc(b.who)}${b.in?`<span class="tag">$${ENTRY} pot</span>`:""}${win&&b===win?`<span class="tag wtag">Wins $${potN()*ENTRY}</span>`:""}</span>${result?`<em>${b.s.toFixed(1)}</em>`:""}</h3><dl>
+  <dt>Date</dt><dd>${b.date==="later"?"Dec 23 or later":esc(fmtD(b.date))}</dd><dt>Weight</dt><dd>${Math.floor(b.oz/16)} lb ${b.oz%16} oz</dd><dt>Length</dt><dd>${esc(b.inch)}"</dd><dt>Name</dt><dd>${esc(b.name)}</dd></dl></div>`).join("")
+  :`<div class="empty">No bets yet. Be the first on the board.</div>`;
  $("final").innerHTML=result?`<div class="final"><b>Final: ${esc(result.name)} Bricks</b>${esc(fmtD(result.date))} · ${Math.floor(result.oz/16)} lb ${result.oz%16} oz · ${esc(result.inch)}"${win?` · ${esc(win.who)} wins the $${potN()*ENTRY} pot`:""}</div>`:"";
 }
 $("fdate").innerHTML=`<option value="">Choose a day</option>`+days.map(d=>`<option value="${d.k}">${d.k==="later"?"Dec 23 or later":fmtD(d.k)}</option>`).join("");
