@@ -199,8 +199,8 @@ function render(){
  $("strip").innerHTML=days.map(d=>{const later=d.k==="later";const dt=later?null:parseK(d.k);
   return `<button type="button" class="day${d.k===pick.date?" on":""}${!later&&+dt===+DUE?" due":""}" data-d="${d.k}"><span class="dl">${later?"Dec 23+":esc(dt.toLocaleDateString("en-US",{weekday:"short",day:"numeric"}))}</span><span class="od">${odds(d.p)}</span></button>`}).join("");
  const w=+$("lbs").value*16+ +$("oz").value, L=+$("inch").value;
- $("wt").innerHTML=wts.map((x,i)=>`<button type="button" class="ln${w>=x.a&&w<x.b?" on":""}" data-w="${i}"><span>${x.l}<small>${count(b=>b.oz>=x.a&&b.oz<x.b)}</small></span><span class="o">${odds(x.p)}</span></button>`).join("");
- $("len").innerHTML=lns.map((x,i)=>`<button type="button" class="ln${L>=x.a&&L<x.b?" on":""}" data-l="${i}"><span>${x.l}<small>${count(b=>b.inch>=x.a&&b.inch<x.b)}</small></span><span class="o">${odds(x.p)}</span></button>`).join("");
+ $("wt").innerHTML=wts.map((x,i)=>`<button type="button" class="ln${w>=x.a&&w<x.b?" on":""}" data-w="${i}"><span>${x.l}<small>${bl(count(b=>b.oz>=x.a&&b.oz<x.b))}</small></span><span class="o">${odds(x.p)}</span></button>`).join("");
+ $("len").innerHTML=lns.map((x,i)=>`<button type="button" class="ln${L>=x.a&&L<x.b?" on":""}" data-l="${i}"><span>${x.l}<small>${bl(count(b=>b.inch>=x.a&&b.inch<x.b))}</small></span><span class="o">${odds(x.p)}</span></button>`).join("");
  $("nm").innerHTML=NAMES.map(([n,p])=>`<button type="button" class="ln${pick.name===n?" on":""}" data-n="${esc(n)}"><span>${esc(n)}<small>${bl(count(b=>b.name===n))}</small></span><span class="o">${odds(p)}</span></button>`).join("");
  $("fdate").value=pick.date;$("fname").value=pick.name;
  renderClock();renderTickets();
