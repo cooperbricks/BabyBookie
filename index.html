@@ -115,6 +115,18 @@ input:focus,select:focus{outline:2px solid var(--go);outline-offset:-1px}
 .venmo a{color:var(--go);font-weight:700}
 .tag{font-size:11px;font-weight:800;text-transform:uppercase;background:var(--gold);color:#1a1300;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px}
 .wtag{background:var(--go);color:#06210f}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.mkt>summary.mh h2::after,.tk>summary h2::after{content:"";display:inline-block;width:8px;height:8px;border-right:2px solid var(--dim);border-bottom:2px solid var(--dim);transform:rotate(45deg);margin-left:12px;vertical-align:5px;transition:transform .15s}
+.mkt:not([open])>summary.mh h2::after,.tk:not([open])>summary h2::after{transform:rotate(-45deg);vertical-align:2px}
+.mkt:not([open])>summary.mh{border-bottom:0}
+.mh p.set{color:var(--go);font-weight:700}
+.tk>summary{margin-bottom:10px}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--nav);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));font-weight:600}
+.dock button{background:var(--go);color:#06210f;border:0;border-radius:8px;font:800 17px "Barlow Condensed",sans-serif;text-transform:uppercase;padding:10px 18px;min-height:44px;cursor:pointer}
+@media(min-width:960px){.dock{display:none!important}}
+@media(max-width:959px){body{padding-bottom:76px}}
+@media(max-width:600px){.names{grid-template-columns:repeat(2,minmax(0,1fr))}.names .ln{padding:8px 10px;gap:6px;min-height:50px}.names .ln>span:first-child{font-size:14px}.names .ln .o{width:auto;padding:6px 8px;font-size:16px}}
 .note{color:var(--dim);font-size:12px;margin-top:18px}
 @media(max-width:520px){.nav{display:none}.ln .o{width:4.8em}.mh{flex-direction:column;gap:2px}.mh p{text-align:left}}
 </style>
@@ -136,18 +148,19 @@ input:focus,select:focus{outline:2px solid var(--go);outline-offset:-1px}
   <div class="layout">
     <main>
       <div class="tabs"><a href="#m-date">Birth date</a><a href="#m-size">Weight &amp; length</a><a href="#m-name">Name</a><a href="#m-pos">Open bets</a></div>
-      <div class="mkt" id="m-date"><div class="mh"><h2 class="disp">Birth date</h2><p>Exact day &middot; due date flagged</p></div><div class="strip" id="strip"></div></div>
+      <details class="mkt" id="m-date" open><summary class="mh"><h2 class="disp">Birth date</h2><p id="sd">Exact day &middot; due date flagged</p></summary><div class="strip" id="strip"></div></details>
       <div class="two" id="m-size">
-        <div class="mkt"><div class="mh"><h2 class="disp">Birth weight</h2><p>Range</p></div><div class="lines" id="wt"></div></div>
-        <div class="mkt"><div class="mh"><h2 class="disp">Length</h2><p>Inches</p></div><div class="lines" id="len"></div></div>
+        <details class="mkt" id="m-wt" open><summary class="mh"><h2 class="disp">Birth weight</h2><p id="sw">Range</p></summary><div class="lines" id="wt"></div></details>
+        <details class="mkt" id="m-len" open><summary class="mh"><h2 class="disp">Length</h2><p id="sl">Inches</p></summary><div class="lines" id="len"></div></details>
       </div>
-      <div class="mkt" id="m-name" style="margin-top:12px"><div class="mh"><h2 class="disp">First name</h2><p>Pick one or write in your own</p></div><div class="lines names" id="nm"></div></div>
-      <div class="tk" id="m-pos">
-        <h2 class="disp" id="tkh">Open bets</h2>
+      <details class="mkt" id="m-name" style="margin-top:12px" open><summary class="mh"><h2 class="disp">First name</h2><p id="sn">Pick one or write in your own</p></summary><div class="lines names" id="nm"></div></details>
+      <details class="tk" id="m-pos" open>
+        <summary><h2 class="disp" id="tkh">Open bets</h2></summary>
         <div class="tickets" id="tickets"><div class="empty">Loading the book…</div></div>
         <div id="settleBox"></div>
-      </div>
+      </details>
     </main>
+    <div class="dock" id="dock" hidden><span id="dockTxt">Bet slip · 0 of 4 picks</span><button type="button" id="dockBtn">View slip</button></div>
     <aside class="side">
       <form class="slip" id="slip" novalidate>
         <div class="mh"><h2 class="disp">Bet slip</h2><p id="legs">0 of 4 picks</p></div>
@@ -232,6 +245,12 @@ function render(){
  const dd=days.find(x=>x.k===pick.date),wb=w!==null&&wts.find(x=>w>=x.a&&w<x.b),lb=L!==null&&lns.find(x=>L>=x.a&&L<x.b),nn=pick.name===WRITE?[0,WRITE_P]:NAMES.find(([n])=>n===pick.name);
  const rows=[["Date",st.legs.date,()=>pick.date==="later"?"Dec 23+":fmtD(pick.date),dd&&odds(dd.p)],["Weight",st.legs.weight,()=>Math.floor(w/16)+" lb "+(w%16)+" oz",wb&&odds(wb.p)],["Length",st.legs.length,()=>L+'"',lb&&odds(lb.p)],["Name",st.legs.name,()=>st.nm,nn&&odds(nn[1])]];
  $("picks").innerHTML=rows.map(([k,ok,v,o])=>ok?`<div class="pk"><span><i class="ok">✓</i>${k}</span><b>${esc(v())} &nbsp;<em style="font-style:normal;color:var(--go)">${esc(o||"")}</em></b></div>`:`<div class="pk need"><span>${k}</span><b></b></div>`).join("");
+ const setS=(id,ok,txt,def)=>{const el=$(id);el.textContent=ok?txt:def;el.classList.toggle("set",!!ok)};
+ setS("sd",st.legs.date,st.legs.date?(pick.date==="later"?"Dec 23+":fmtD(pick.date))+" "+(dd?odds(dd.p):""):"","Exact day · due date flagged");
+ setS("sw",st.legs.weight,st.legs.weight?Math.floor(w/16)+" lb "+(w%16)+" oz "+(wb?odds(wb.p):""):"","Range");
+ setS("sl",st.legs.length,st.legs.length?L+'" '+(lb?odds(lb.p):""):"","Inches");
+ setS("sn",st.legs.name,st.legs.name?st.nm+" "+(nn?odds(nn[1]):""):"","Pick one or write in your own");
+ $("dockTxt").textContent=st.n===4?"Bet slip · 4 picks ready":`Bet slip · ${st.n} of 4 picks`;
  $("legs").textContent=st.n===4?"4-leg parlay":`${st.n} of 4 picks`;
  $("go").disabled=busy||!!result||!ready||st.miss.length>0;
  $("go").textContent=result?"Betting closed":st.miss.length?(st.miss.length===1?"Add "+st.miss[0]:"Add "+st.miss.length+" more"):$("go").dataset.upd?"Update ticket":"Place bet";
@@ -251,12 +270,22 @@ function renderTickets(){
 }
 $("fdate").innerHTML=`<option value="">Choose a day</option>`+days.map(d=>`<option value="${d.k}">${d.k==="later"?"Dec 23 or later":fmtD(d.k)}</option>`).join("");
 $("fname").innerHTML=`<option value="">Choose a name</option>`+NAMES.map(([n])=>`<option value="${esc(n)}">${esc(n)}</option>`).join("")+`<option value="${WRITE}">Write in a name…</option>`;
-document.addEventListener("click",e=>{const t=e.target.closest("[data-d],[data-w],[data-l],[data-n]");if(!t)return;
+const mob=()=>matchMedia("(max-width:959px)").matches;
+const ORDER=["m-date","m-wt","m-len","m-name"];
+function advance(from){if(!mob())return;const st=state(),done={"m-date":st.legs.date,"m-wt":st.legs.weight,"m-len":st.legs.length,"m-name":st.legs.name};
+ $(from).open=false;const next=ORDER.find(id=>!done[id]);
+ if(next){$(next).open=true;$(next).scrollIntoView({behavior:"smooth",block:"start"})}else $("slip").scrollIntoView({behavior:"smooth",block:"start"})}
+if(mob()){["m-wt","m-len","m-name","m-pos"].forEach(id=>$(id).open=false);$("dock").hidden=false}
+$("dockBtn").addEventListener("click",()=>$("slip").scrollIntoView({behavior:"smooth",block:"start"}));
+document.querySelectorAll(".tabs a").forEach(a=>a.addEventListener("click",()=>{const id=a.getAttribute("href").slice(1);if(id==="m-size"){$("m-wt").open=true;$("m-len").open=true}else $(id).open=true}));
+const dockObs=new IntersectionObserver(es=>es.forEach(en=>{if(mob())$("dock").hidden=en.isIntersecting}));dockObs.observe($("slip"));
+document.addEventListener("click",e=>{const t=e.target.closest("[data-d],[data-w],[data-l],[data-n]");if(!t)return;const box=t.closest("details");
  if(t.dataset.d)pick.date=t.dataset.d;
  if(t.dataset.n){pick.name=t.dataset.n;if(pick.name===WRITE)setTimeout(()=>$("wname").focus(),0)}
  if(t.dataset.w){const x=wts[+t.dataset.w];const mid=x.b>900?148:x.a===0?108:Math.round((x.a+x.b)/2);$("lbs").value=Math.floor(mid/16);$("oz").value=mid%16}
  if(t.dataset.l){const x=lns[+t.dataset.l];$("inch").value=x.b>90?22.5:x.a===0?18.5:x.a+.5}
- render()});
+ render();
+ if(box&&t.dataset.n!==WRITE)advance(box.id)});
 $("fdate").addEventListener("change",()=>{pick.date=$("fdate").value;render()});
 $("fname").addEventListener("change",()=>{pick.name=$("fname").value;render();if(pick.name===WRITE)$("wname").focus()});
 ["lbs","oz","inch","who","pin","wname"].forEach(id=>$(id).addEventListener("input",render));
