@@ -140,36 +140,15 @@ summary::-webkit-details-marker{display:none}
 @media(max-width:600px){.form th,.form td{padding:6px 6px;font-size:13px}.form th:first-child,.form td:first-child{padding-left:12px}.form th:last-child,.form td:last-child{padding-right:12px}.fh{flex-direction:column;gap:0}}
 @media(max-width:400px){.form td{font-size:12px}.form th{font-size:11px;letter-spacing:0}.form th,.form td{padding-inline:5px}.form th:first-child,.form td:first-child{padding-left:12px}.form th:last-child,.form td:last-child{padding-right:12px}}
 @media(max-width:340px){.form td{font-size:11px}.form th{font-size:10px}.form th,.form td{padding-inline:3px}}
-.tk{border-top:3px solid var(--gold);margin-top:16px}
-.tk>summary.mh{margin:0}
-.tk .mh h2{margin:0;font-size:22px}
-.tk .mh h2 .cnt{display:inline-block;background:var(--gold);color:#1a1300;font:800 15px Barlow,sans-serif;border-radius:999px;padding:1px 9px;vertical-align:4px;margin-left:4px}
-.tk .mh p{color:var(--gold);font-weight:700}
-.tk .tickets{padding:12px;background:var(--bg)}
-.tk .t{background:var(--panel2)}
-.btab{width:100%;border-collapse:collapse;font-size:15px}
-.btab th{color:var(--dim);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;text-align:left;padding:8px 10px;background:var(--panel2);position:sticky;top:0}
-.btab td{padding:9px 10px;border-top:1px solid var(--line);white-space:nowrap;font-weight:600}
-.btab td.who{white-space:normal;font-weight:700;min-width:7em}
-.btab td.nm{color:var(--go)}
-.btab tr.me td{background:color-mix(in srgb,var(--gold) 12%,transparent)}
-.btab .pdot{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--gold);color:#1a1300;font:800 11px/18px Barlow,sans-serif;text-align:center;margin-left:6px;vertical-align:1px}
-.btab .rk,.btab .pts{text-align:right;color:var(--gold)}
-.btab tr.win td{background:color-mix(in srgb,var(--go) 16%,transparent)}
-.tk .legend .pdot{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--gold);color:#1a1300;font:800 10px/16px Barlow,sans-serif;text-align:center;vertical-align:1px}
-.tk .legend{margin:0;padding:8px 12px 12px;color:var(--dim);font-size:13px}
-.dbtns{display:flex;gap:8px}
-.dock button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-@media(max-width:600px){.btab{font-size:13px}.btab th{font-size:10px;padding:6px 5px}.btab td{padding:8px 5px}.btab td.who{min-width:5.5em}.btab td.nm{white-space:normal}.dock{font-size:13px}.dock button{padding:10px 12px;font-size:15px}}
-summary.mh{position:relative;padding-right:104px}
-summary.mh .tog{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 12px;font:700 13px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.03em}
-summary.mh .tog::before{content:"Hide"}
-summary.mh .tog::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-135deg);margin-top:4px}
-details:not([open])>summary.mh .tog::before{content:"Show"}
-details:not([open])>summary.mh .tog::after{transform:rotate(45deg);margin-top:-3px}
-details:not([open])>summary.mh .tog{background:var(--go);border-color:var(--go);color:#06210f}
-summary.mh:hover .tog{border-color:var(--go)}
-.mkt>summary.mh h2::after,.tk>summary h2::after{content:none!important}
+.tk>summary.tks{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tk>summary.tks h2{margin:0}
+.tk>summary.tks h2::after{content:none!important}
+.tks .tog{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--go);background:var(--go);color:#06210f;border-radius:999px;padding:6px 14px;font:700 14px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.tks .tog::before{content:"Show bets"}
+.tks .tog::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-3px}
+.tk[open]>.tks .tog{background:transparent;color:var(--ink);border-color:var(--line)}
+.tk[open]>.tks .tog::before{content:"Hide"}
+.tk[open]>.tks .tog::after{transform:rotate(-135deg);margin-top:4px}
 .note{color:var(--dim);font-size:12px;margin-top:18px}
 @media(max-width:520px){.nav{display:none}.ln .o{width:4.8em}.mh{flex-direction:column;gap:2px}.mh p{text-align:left}}
 </style>
@@ -203,19 +182,19 @@ summary.mh:hover .tog{border-color:var(--go)}
         <p class="read">Both brothers came 2 to 4 days early and just under 8 lb, about 20 inches long. On the same schedule, No. 3 lands Dec 11 to 13. Lines are set accordingly.</p>
       </section>
       <div class="tabs"><a href="#m-date">Birth date</a><a href="#m-size">Weight &amp; length</a><a href="#m-name">Name</a><a href="#m-pos">Open bets</a></div>
-      <details class="mkt" id="m-date" open><summary class="mh"><h2 class="disp">Birth date</h2><p id="sd">Exact day &middot; due date flagged</p><span class="tog" aria-hidden="true"></span></summary><div class="strip" id="strip"></div></details>
+      <details class="mkt" id="m-date" open><summary class="mh"><h2 class="disp">Birth date</h2><p id="sd">Exact day &middot; due date flagged</p></summary><div class="strip" id="strip"></div></details>
       <div class="two" id="m-size">
-        <details class="mkt" id="m-wt" open><summary class="mh"><h2 class="disp">Birth weight</h2><p id="sw">Range</p><span class="tog" aria-hidden="true"></span></summary><div class="lines" id="wt"></div></details>
-        <details class="mkt" id="m-len" open><summary class="mh"><h2 class="disp">Length</h2><p id="sl">Inches</p><span class="tog" aria-hidden="true"></span></summary><div class="lines" id="len"></div></details>
+        <details class="mkt" id="m-wt" open><summary class="mh"><h2 class="disp">Birth weight</h2><p id="sw">Range</p></summary><div class="lines" id="wt"></div></details>
+        <details class="mkt" id="m-len" open><summary class="mh"><h2 class="disp">Length</h2><p id="sl">Inches</p></summary><div class="lines" id="len"></div></details>
       </div>
-      <details class="mkt" id="m-name" style="margin-top:12px" open><summary class="mh"><h2 class="disp">First name</h2><p id="sn">Pick one or write in your own</p><span class="tog" aria-hidden="true"></span></summary><div class="lines names" id="nm"></div></details>
-      <details class="mkt tk" id="m-pos" open>
-        <summary class="mh"><h2 class="disp"><span id="tkh">Open bets</span> <span class="cnt" id="tkn">0</span></h2><p id="tkp">Everyone's slips</p><span class="tog" aria-hidden="true"></span></summary>
+      <details class="mkt" id="m-name" style="margin-top:12px" open><summary class="mh"><h2 class="disp">First name</h2><p id="sn">Pick one or write in your own</p></summary><div class="lines names" id="nm"></div></details>
+      <details class="tk" id="m-pos" open>
+        <summary class="tks"><h2 class="disp" id="tkh">Open bets</h2><span class="tog" aria-hidden="true"></span></summary>
         <div class="tickets" id="tickets"><div class="empty">Loading the book…</div></div>
+        <div id="settleBox"></div>
       </details>
-      <div id="settleBox"></div>
     </main>
-    <div class="dock" id="dock" hidden><span id="dockTxt">Slip · 0/4 picks</span><span class="dbtns"><button type="button" id="dockBets" class="ghost">Open bets</button><button type="button" id="dockBtn">View slip</button></span></div>
+    <div class="dock" id="dock" hidden><span id="dockTxt">Bet slip · 0 of 4 picks</span><button type="button" id="dockBtn">View slip</button></div>
     <aside class="side">
       <form class="slip" id="slip" novalidate>
         <div class="mh"><h2 class="disp">Bet slip</h2><p id="legs">0 of 4 picks</p></div>
@@ -305,7 +284,7 @@ function render(){
  setS("sw",st.legs.weight,st.legs.weight?Math.floor(w/16)+" lb "+(w%16)+" oz "+(wb?odds(wb.p):""):"","Range");
  setS("sl",st.legs.length,st.legs.length?L+'" '+(lb?odds(lb.p):""):"","Inches");
  setS("sn",st.legs.name,st.legs.name?st.nm+" "+(nn?odds(nn[1]):""):"","Pick one or write in your own");
- $("dockTxt").textContent=st.n===4?"Slip ready":`Slip · ${st.n}/4 picks`;
+ $("dockTxt").textContent=st.n===4?"Bet slip · 4 picks ready":`Bet slip · ${st.n} of 4 picks`;
  $("legs").textContent=st.n===4?"4-leg parlay":`${st.n} of 4 picks`;
  $("go").disabled=busy||!!result||!ready||st.miss.length>0;
  $("go").textContent=result?"Betting closed":st.miss.length?(st.miss.length===1?"Add "+st.miss[0]:"Add "+st.miss.length+" more"):$("go").dataset.upd?"Update ticket":"Place bet";
@@ -315,12 +294,9 @@ function render(){
 function score(b){if(!result)return null;const dd=Math.abs((parseK(b.date==="later"?"2026-12-23":b.date)-parseK(result.date))/864e5);
  return Math.max(0,10-2*dd)+Math.max(0,10-Math.abs(b.oz-result.oz)/2)+Math.max(0,10-4*Math.abs(b.inch-result.inch))+(b.name.trim().toLowerCase()===String(result.name).trim().toLowerCase()?10:0)}
 function renderTickets(){
- const list=bets.map(b=>({...b,s:score(b)}));
- if(result)list.sort((a,b)=>b.s-a.s);else list.sort((a,b)=>(a.date==="later"?"9":a.date).localeCompare(b.date==="later"?"9":b.date)||a.oz-b.oz);
+ const list=bets.map(b=>({...b,s:score(b)}));if(result)list.sort((a,b)=>b.s-a.s);
  const win=result&&list.find(b=>b.in);
- $("tkh").textContent=result?"Leaderboard":"Open bets";$("tkn").textContent=list.length;
- $("tkp").textContent=`$${potN()*ENTRY} pot · ${potN()} in`;
- const sd=d=>d==="later"?"Dec 23+":parseK(d).toLocaleDateString("en-US",{month:"numeric",day:"numeric"});
+ $("tkh").textContent=result?"Leaderboard":"Open bets";
  $("tickets").innerHTML=list.length?list.map((b,i)=>`<div class="t${b.key===me?" me":""}"><h3><span>${result?`${i+1}. `:""}${esc(b.who)}${b.in?`<span class="tag">$${ENTRY} pot</span>`:""}${win&&b===win?`<span class="tag wtag">Wins $${potN()*ENTRY}</span>`:""}</span>${result?`<em>${b.s.toFixed(1)}</em>`:""}</h3><dl>
   <dt>Date</dt><dd>${b.date==="later"?"Dec 23 or later":esc(fmtD(b.date))}</dd><dt>Weight</dt><dd>${Math.floor(b.oz/16)} lb ${b.oz%16} oz</dd><dt>Length</dt><dd>${esc(b.inch)}"</dd><dt>Name</dt><dd>${esc(b.name)}</dd></dl></div>`).join("")
   :`<div class="empty">No bets yet. Be the first on the board.</div>`;
@@ -333,10 +309,9 @@ const ORDER=["m-date","m-wt","m-len","m-name"];
 function advance(from){if(!mob())return;const st=state(),done={"m-date":st.legs.date,"m-wt":st.legs.weight,"m-len":st.legs.length,"m-name":st.legs.name};
  $(from).open=false;const next=ORDER.find(id=>!done[id]);
  if(next){$(next).open=true;$(next).scrollIntoView({behavior:"smooth",block:"start"})}else $("slip").scrollIntoView({behavior:"smooth",block:"start"})}
-if(mob()){["m-wt","m-len","m-name"].forEach(id=>$(id).open=false);$("dock").hidden=false}
-$("dockBets").addEventListener("click",()=>{$("m-pos").open=true;$("m-pos").scrollIntoView({behavior:"smooth",block:"start"})});
+if(mob()){["m-wt","m-len","m-name","m-pos"].forEach(id=>$(id).open=false);$("dock").hidden=false}
 $("dockBtn").addEventListener("click",()=>$("slip").scrollIntoView({behavior:"smooth",block:"start"}));
-document.querySelectorAll(".tabs a").forEach(a=>a.addEventListener("click",()=>{const id=a.getAttribute("href").slice(1);if(id==="m-size"){$("m-wt").open=true;$("m-len").open=true}else if($(id).tagName==="DETAILS")$(id).open=true}));
+document.querySelectorAll(".tabs a").forEach(a=>a.addEventListener("click",()=>{const id=a.getAttribute("href").slice(1);if(id==="m-size"){$("m-wt").open=true;$("m-len").open=true}else $(id).open=true}));
 const dockObs=new IntersectionObserver(es=>es.forEach(en=>{if(mob())$("dock").hidden=en.isIntersecting}));dockObs.observe($("slip"));
 document.addEventListener("click",e=>{const t=e.target.closest("[data-d],[data-w],[data-l],[data-n]");if(!t)return;const box=t.closest("details");
  if(t.dataset.d)pick.date=t.dataset.d;
