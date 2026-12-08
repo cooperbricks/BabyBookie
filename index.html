@@ -155,6 +155,7 @@ summary::-webkit-details-marker{display:none}
 .ln.on .mv{color:#06210f}
 .t{position:relative;overflow:hidden}
 .t.unpaid::after{content:"UNPAID";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-24deg);color:rgba(255,93,108,.42);border:3px solid rgba(255,93,108,.42);border-radius:6px;padding:0 10px;font:800 38px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.12em;pointer-events:none;white-space:nowrap}
+.ln.wi>span:first-child small{color:var(--gold)}
 .note{color:var(--dim);font-size:12px;margin-top:18px}
 @media(max-width:520px){.nav{display:none}.ln .o{width:4.8em}.mh{flex-direction:column;gap:2px}.mh p{text-align:left}}
 </style>
@@ -234,10 +235,13 @@ const DUE=new Date(2026,11,15), DAYS=15, ENTRY=5, WRITE="__write";
 const NAMES=[["Callum",.12],["Bodie",.11],["Barrett",.10],["Callan",.09],["Callaway",.07],["Harrison",.07],["Crosby",.06],["Adler",.06],["Merritt",.06],["Fletcher",.06],["Jonah",.05],["Holden",.05],["Harlan",.04],["Winslow",.03],["Sonny",.04],["Brane",.04],["Mackenzie",.03],["Denny",.03],["Brewer",.03],["Deux",.02],["Dankler",.02],["Sandy",.015],["Timmy",.015]];
 const WRITE_P=.05;
 // line movement: blend the opening line with each name's share of bets
+const WRITE_BASE=.02;
+function extras(){const seen={},out=[];bets.forEach(b=>{const n=String(b.name||"").trim(),k=n.toLowerCase();if(!n||known(n)||seen[k])return;seen[k]=1;out.push({n,by:b.who})});return out}
+function allNames(){return NAMES.map(([n,p])=>[n,p]).concat(extras().map(e=>[e.n,WRITE_BASE]))}
 function nameLines(){
- const base=NAMES.map(([n,p])=>[n,p]).concat([[WRITE,WRITE_P]]);const tot=base.reduce((a,[,p])=>a+p,0);
+ const base=allNames().concat([[WRITE,WRITE_P]]);const tot=base.reduce((a,[,p])=>a+p,0);
  const N=bets.length,wt=N?0.3*N/(N+5):0;
- const share=n=>N?bets.filter(b=>n===WRITE?!known(b.name):b.name.toLowerCase()===n.toLowerCase()).length/N:0;
+ const share=n=>N&&n!==WRITE?bets.filter(b=>String(b.name).trim().toLowerCase()===n.toLowerCase()).length/N:0;
  const out={};base.forEach(([n,p])=>{const o=p/tot,c=(1-wt)*o+wt*share(n);out[n]={p:c*tot,move:c>o*1.05?1:c<o*.95?-1:0}});return out;
 }
 const mv=m=>m>0?'<i class="mv up" title="Money coming in">▲</i>':"";
@@ -286,10 +290,12 @@ function render(){
   return `<button type="button" class="day${d.k===pick.date?" on":""}${!later&&+dt===+DUE?" due":""}" data-d="${d.k}"><span class="dl">${later?"Dec 23+":esc(dt.toLocaleDateString("en-US",{weekday:"short",day:"numeric"}))}</span><span class="od">${odds(d.p)}</span></button>`}).join("");
  $("wt").innerHTML=wts.map((x,i)=>`<button type="button" class="ln${w!==null&&w>=x.a&&w<x.b?" on":""}" data-w="${i}"><span>${x.l}<small>${bl(count(b=>b.oz>=x.a&&b.oz<x.b))}</small></span><span class="o">${odds(x.p)}</span></button>`).join("");
  $("len").innerHTML=lns.map((x,i)=>`<button type="button" class="ln${L!==null&&L>=x.a&&L<x.b?" on":""}" data-l="${i}"><span>${x.l}<small>${bl(count(b=>b.inch>=x.a&&b.inch<x.b))}</small></span><span class="o">${odds(x.p)}</span></button>`).join("");
- const wiN=bets.filter(b=>!known(b.name)).map(b=>b.name);
  const NL=nameLines();
- $("nm").innerHTML=NAMES.map(([n])=>`<button type="button" class="ln${pick.name===n?" on":""}" data-n="${esc(n)}"><span>${esc(n)}<small>${bl(count(b=>b.name.toLowerCase()===n.toLowerCase()))}</small></span><span class="o">${mv(NL[n].move)}${odds(NL[n].p)}</span></button>`).join("")
-  +`<button type="button" class="ln${pick.name===WRITE?" on":""}" data-n="${WRITE}"><span>Write-in<small>${wiN.length?bl(wiN.length):"Type your own"}</small></span><span class="o">${mv(NL[WRITE].move)}${odds(NL[WRITE].p)}</span></button>`;
+ const EX=extras(),byOf={};EX.forEach(e=>byOf[e.n]=e.by);
+ $("nm").innerHTML=allNames().map(([n])=>`<button type="button" class="ln${pick.name===n?" on":""}${byOf[n]?" wi":""}" data-n="${esc(n)}"><span>${esc(n)}<small>${byOf[n]?"Added by "+esc(byOf[n])+" · ":""}${bl(count(b=>String(b.name).trim().toLowerCase()===n.toLowerCase()))}</small></span><span class="o">${mv(NL[n].move)}${odds(NL[n].p)}</span></button>`).join("")
+  +`<button type="button" class="ln${pick.name===WRITE?" on":""}" data-n="${WRITE}"><span>Write in a new name<small>It gets its own line for others to pick</small></span><span class="o">${odds(NL[WRITE].p)}</span></button>`;
+ const opts=`<option value="">Choose a name</option>`+allNames().map(([n])=>`<option value="${esc(n)}">${esc(n)}</option>`).join("")+`<option value="${WRITE}">Write in a name…</option>`;
+ if($("fname").dataset.o!==opts){$("fname").innerHTML=opts;$("fname").dataset.o=opts}
  $("fdate").value=pick.date;$("fname").value=pick.name;$("wiBox").hidden=pick.name!==WRITE;
  const dd=days.find(x=>x.k===pick.date),wb=w!==null&&wts.find(x=>w>=x.a&&w<x.b),lb=L!==null&&lns.find(x=>L>=x.a&&L<x.b),nn=pick.name&&NL[pick.name]?[0,NL[pick.name].p]:null;
  const rows=[["Date",st.legs.date,()=>pick.date==="later"?"Dec 23+":fmtD(pick.date),dd&&odds(dd.p)],["Weight",st.legs.weight,()=>Math.floor(w/16)+" lb "+(w%16)+" oz",wb&&odds(wb.p)],["Length",st.legs.length,()=>L+'"',lb&&odds(lb.p)],["Name",st.legs.name,()=>st.nm,nn&&odds(nn[1])]];
