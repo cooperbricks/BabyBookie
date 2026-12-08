@@ -199,10 +199,10 @@ summary::-webkit-details-marker{display:none}
         <details class="mkt" id="m-len" open><summary class="mh"><h2 class="disp">Length</h2><p id="sl">Inches</p></summary><div class="lines" id="len"></div></details>
       </div>
       <details class="mkt" id="m-name" style="margin-top:12px" open><summary class="mh"><h2 class="disp">First name</h2><p id="sn">Pick one or write in your own</p></summary><div class="lines names" id="nm"></div></details>
-      <details class="mkt tk" id="m-pos" open>
-        <summary class="mh"><h2 class="disp"><span id="tkh">Open bets</span> <span class="cnt" id="tkn">0</span></h2><p id="tkp">Everyone's slips</p></summary>
+      <section class="mkt tk" id="m-pos">
+        <div class="mh"><h2 class="disp"><span id="tkh">Open bets</span> <span class="cnt" id="tkn">0</span></h2><p id="tkp">Everyone's slips</p></div>
         <div class="tickets" id="tickets"><div class="empty">Loading the book…</div></div>
-      </details>
+      </section>
       <div id="settleBox"></div>
     </main>
     <div class="dock" id="dock" hidden><span id="dockTxt">Slip · 0/4 picks</span><span class="dbtns"><button type="button" id="dockBets" class="ghost">Open bets</button><button type="button" id="dockBtn">View slip</button></span></div>
@@ -325,9 +325,9 @@ function advance(from){if(!mob())return;const st=state(),done={"m-date":st.legs.
  $(from).open=false;const next=ORDER.find(id=>!done[id]);
  if(next){$(next).open=true;$(next).scrollIntoView({behavior:"smooth",block:"start"})}else $("slip").scrollIntoView({behavior:"smooth",block:"start"})}
 if(mob()){["m-wt","m-len","m-name"].forEach(id=>$(id).open=false);$("dock").hidden=false}
-$("dockBets").addEventListener("click",()=>{$("m-pos").open=true;$("m-pos").scrollIntoView({behavior:"smooth",block:"start"})});
+$("dockBets").addEventListener("click",()=>{$("m-pos").scrollIntoView({behavior:"smooth",block:"start"})});
 $("dockBtn").addEventListener("click",()=>$("slip").scrollIntoView({behavior:"smooth",block:"start"}));
-document.querySelectorAll(".tabs a").forEach(a=>a.addEventListener("click",()=>{const id=a.getAttribute("href").slice(1);if(id==="m-size"){$("m-wt").open=true;$("m-len").open=true}else $(id).open=true}));
+document.querySelectorAll(".tabs a").forEach(a=>a.addEventListener("click",()=>{const id=a.getAttribute("href").slice(1);if(id==="m-size"){$("m-wt").open=true;$("m-len").open=true}else if($(id).tagName==="DETAILS")$(id).open=true}));
 const dockObs=new IntersectionObserver(es=>es.forEach(en=>{if(mob())$("dock").hidden=en.isIntersecting}));dockObs.observe($("slip"));
 document.addEventListener("click",e=>{const t=e.target.closest("[data-d],[data-w],[data-l],[data-n]");if(!t)return;const box=t.closest("details");
  if(t.dataset.d)pick.date=t.dataset.d;
