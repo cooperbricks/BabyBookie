@@ -137,7 +137,7 @@ summary::-webkit-details-marker{display:none}
 .form th:first-child,.form td:first-child{text-align:left}
 .form .nx td{color:var(--gold)}
 .form .read{margin:0;padding:10px 16px 14px;color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
-@media(max-width:600px){.form th,.form td{padding:6px 8px;font-size:13px}.fh{flex-direction:column;gap:0}}
+@media(max-width:600px){.form th,.form td{padding:6px 6px;font-size:13px}.form th:first-child,.form td:first-child{padding-left:12px}.form th:last-child,.form td:last-child{padding-right:12px}.fh{flex-direction:column;gap:0}}
 .note{color:var(--dim);font-size:12px;margin-top:18px}
 @media(max-width:520px){.nav{display:none}.ln .o{width:4.8em}.mh{flex-direction:column;gap:2px}.mh p{text-align:left}}
 </style>
@@ -161,14 +161,14 @@ summary::-webkit-details-marker{display:none}
       <section class="form" aria-label="Form guide">
         <div class="fh"><h2 class="disp">Form guide</h2><p>Inside info from Mom and Dad</p></div>
         <div class="scroll"><table>
-          <thead><tr><th></th><th>Weight</th><th>Born at</th><th>Vs. due date</th></tr></thead>
+          <thead><tr><th></th><th>Weight</th><th>Length</th><th>Born</th><th>Early by</th></tr></thead>
           <tbody>
-            <tr><td>Brady</td><td>7 lb 15 oz</td><td>39w 3d</td><td>4 days early</td></tr>
-            <tr><td>Rory</td><td>7 lb 13 oz</td><td>39w 5d</td><td>2 days early</td></tr>
-            <tr class="nx"><td>No. 3</td><td>?</td><td>Due Dec 15</td><td>?</td></tr>
+            <tr><td>Brady</td><td>7 lb 15 oz</td><td>~20"</td><td>39w 3d</td><td>4 days</td></tr>
+            <tr><td>Rory</td><td>7 lb 13 oz</td><td>~20"</td><td>39w 5d</td><td>2 days</td></tr>
+            <tr class="nx"><td>No. 3</td><td>?</td><td>?</td><td>Due 12/15</td><td>?</td></tr>
           </tbody>
         </table></div>
-        <p class="read">Both brothers came 2 to 4 days early and just under 8 lb. On the same schedule, No. 3 lands Dec 11 to 13. Lines are set accordingly.</p>
+        <p class="read">Both brothers came 2 to 4 days early and just under 8 lb, about 20 inches long. On the same schedule, No. 3 lands Dec 11 to 13. Lines are set accordingly.</p>
       </section>
       <div class="tabs"><a href="#m-date">Birth date</a><a href="#m-size">Weight &amp; length</a><a href="#m-name">Name</a><a href="#m-pos">Open bets</a></div>
       <details class="mkt" id="m-date" open><summary class="mh"><h2 class="disp">Birth date</h2><p id="sd">Exact day &middot; due date flagged</p></summary><div class="strip" id="strip"></div></details>
@@ -231,7 +231,7 @@ const known=n=>NAMES.some(([k])=>k.toLowerCase()===String(n).toLowerCase());
 const days=[];{const m=12.6,s=4.5;let tot=0;for(let i=0;i<DAYS;i++){const off=i+1;const p=cdf(off+.5,m-7,s)-cdf(off-.5,m-7,s);tot+=p;days.push({k:dkey(new Date(2026,11,8+i)),p})}
  const tail=1-cdf(DAYS+.5,m-7,s);tot+=tail;days.forEach(d=>d.p/=tot);days.push({k:"later",p:tail/tot})}
 const wts=WT.map(([l,a,b])=>({l,a,b,p:cdf(b,127,13)-cdf(a,127,13)}));
-const lns=LN.map(([l,a,b])=>({l,a,b,p:cdf(b,20.4,1)-cdf(a,20.4,1)}));
+const lns=LN.map(([l,a,b])=>({l,a,b,p:cdf(b,20.2,.85)-cdf(a,20.2,.85)}));
 const API="https://script.google.com/macros/s/AKfycbypnqF2-xr1B6bV7eV9YyttbEhA17fylwMd3Nm-Pb_805Q79ol_pUWeXkffrqp-u9FbZg/exec";
 const ready=API.startsWith("https://");
 let bets=[],result=null,me="",busy=false;
