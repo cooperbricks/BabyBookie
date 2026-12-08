@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Baby Bricks Sportsbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, a family pool styled as a prediction-market exchange
+   IDEA event contracts: every outcome is a market with a % chance and a Yes price in cents
+   PICTURE the birth-date market as a probability histogram with % over each day
+   COLOUR white ground, near-black ink, market green for Yes, soft grey fields; dark mode is the same at night
+   TYPE Inter Tight + Inter
+   LAYOUT header with market stats, date market large left, weight and length right, name full width, ticket + positions below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0f12);--card:light-dark(#ffffff,#15181d);--soft:light-dark(#f4f5f7,#1c2026);--line:light-dark(#e6e8eb,#2a2f37);--ink:light-dark(#0b0d10,#f2f4f7);--dim:light-dark(#68707c,#97a0ad);--yes:light-dark(#00a86b,#21d18b);--yesbg:light-dark(#e5f7ef,#123326)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(18px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.topbar{border-bottom:1px solid var(--line);padding-block:12px}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font:800 20px "Inter Tight",sans-serif;letter-spacing:-.03em}
+.logo b{color:var(--yes)}
+.live{font-size:13px;color:var(--dim);display:flex;align-items:center;gap:6px}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--yes);box-shadow:0 0 0 3px var(--yesbg)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 32px}
+.crumb{color:var(--dim);font-size:13px;margin:0 0 6px}
+h1{font-size:clamp(28px,4.6vw,42px);margin:0;max-width:22ch}
+.sub{color:var(--dim);margin:8px 0 0;max-width:56ch}
+.clock{display:flex;gap:24px}
+.clock b{display:block;font:700 26px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.clock small{color:var(--dim);font-size:13px}
+.board{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.board{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.date{grid-row:span 2}}
+.mkt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.mkt h2{margin:0 0 2px;font-size:20px}
+.mkt p{margin:0 0 14px;color:var(--dim);font-size:13px}
+.strip{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px;align-items:end;height:250px}
+.day{display:flex;flex-direction:column;justify-content:end;height:100%;cursor:pointer;border:0;background:none;color:inherit;padding:0;font:inherit}
+.bar{background:color-mix(in srgb,var(--yes) 30%,transparent);border-radius:5px 5px 2px 2px;width:100%;transition:background .15s}
+.day:hover .bar{background:color-mix(in srgb,var(--yes) 55%,transparent)}
+.day.on .bar{background:var(--yes)}
+.day.due .dl b{color:var(--yes)}
+.od{font-size:11px;font-weight:600;color:var(--dim);text-align:center;margin-bottom:4px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.day.on .od{color:var(--yes)}
+.dl{font-size:11px;color:var(--dim);text-align:center;padding-top:6px;line-height:1.15}
+.dl b{display:block;color:var(--ink);font-size:13px;font-weight:600}
+.lines{display:grid;gap:0}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 2px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-height:52px}
+.lines .ln:first-child{border-top:0}
+.ln>span:first-child{font-weight:600}
+.ln>span:first-child small{display:block;color:var(--dim);font-weight:400;font-size:12px}
+.ln .pc{font:700 20px "Inter Tight",sans-serif;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ln .o{background:var(--yesbg);color:var(--yes);border-radius:8px;padding:8px 12px;font-weight:600;font-size:14px;white-space:nowrap;min-width:6.5em;text-align:center;font-variant-numeric:tabular-nums}
+.ln.on .o{background:var(--yes);color:var(--bg)}
+.names{grid-template-columns:repeat(auto-fit,minmax(17em,1fr));column-gap:28px}
+.lower{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.lower{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}}
+.slip{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;align-self:start}
+.slip h2{margin:0 0 12px;font-size:20px}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fg .full{grid-column:1/-1}
+label{font-size:13px;font-weight:500;color:var(--dim);display:block}
+input,select{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);margin-top:4px}
+input:focus,select:focus{outline:2px solid var(--yes);outline-offset:-1px}
+.btn{margin-top:16px;width:100%;min-height:48px;border:0;border-radius:12px;background:var(--yes);color:#fff;font:700 16px Inter,sans-serif;cursor:pointer}
+.del{margin-top:8px;width:100%;min-height:44px;border:0;background:none;color:var(--dim);font:500 14px Inter,sans-serif;cursor:pointer;text-decoration:underline}
+.del.arm{color:#d93a5c}
+.btn:disabled{opacity:.45;cursor:default}
+.msg{font-size:13px;margin:10px 0 0;min-height:1.4em;color:var(--dim)}
+.tk h2{font-size:20px;margin:0 0 10px}
+.tickets{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(15em,1fr))}
+.t{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.t.me{border-color:var(--yes);box-shadow:0 0 0 1px var(--yes)}
+.t h3{margin:0 0 8px;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+.t h3 em{font-style:normal;color:var(--yes);font:700 18px "Inter Tight",sans-serif}
+.t dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;margin:0;font-size:13px}
+.t dt{color:var(--dim)}
+.t dd{margin:0;font-weight:600;text-align:right}
+.empty{color:var(--dim);background:var(--soft);border-radius:14px;padding:22px;text-align:center;font-size:14px}
+.settle{border:1px solid var(--line);background:var(--soft);border-radius:16px;padding:18px;margin-top:14px}
+.settle h2{font-size:18px;margin:0 0 8px}
+.settle input{background:var(--card)}
+.settle .btn{background:var(--ink);color:var(--bg)}
+.final{background:var(--yesbg);border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.final b{font:700 24px "Inter Tight",sans-serif;display:block;color:var(--yes)}
+.note{color:var(--dim);font-size:12px;margin-top:18px}
+@media(max-width:520px){.strip{height:200px}.od{font-size:8px}.dl{font-size:9px}.dl b{font-size:11px}.ln .o{min-width:0;padding:8px 10px}.clock{gap:16px}}
+</style>
+</head>
+<body>
+
+<div class="topbar band"><div class="wrap"><span class="logo">bricks<b>markets</b></span><span class="live">Live</span></div></div>
+<header class="band"><div class="wrap">
+  <div>
+    <p class="crumb">Family &rsaquo; Births &rsaquo; Bricks No. 3</p>
+    <h1 class="disp">When, how big, and what name for Baby Bricks No. 3?</h1>
+    <p class="sub">Due December 15. Tap any outcome to add it to your ticket. One ticket per person, editable with your PIN until he arrives.</p>
+  </div>
+  <div class="clock" id="clock"></div>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div id="final"></div>
+  <div class="board">
+    <div class="mkt date"><h2 class="disp">Birth date</h2><p>Exact day. Chance shown over each day; due date in green.</p><div class="strip" id="strip"></div></div>
+    <div class="mkt"><h2 class="disp">Birth weight</h2><p>Which range will he land in?</p><div class="lines" id="wt"></div></div>
+    <div class="mkt"><h2 class="disp">Length</h2><p>Inches, head to heel</p><div class="lines" id="len"></div></div>
+  </div>
+  <div class="mkt" style="margin-top:14px"><h2 class="disp">Name</h2><p>Mom and Dad are the only insiders on this one.</p><div class="lines names" id="nm"></div></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap lower">
+  <form class="slip" id="slip">
+    <h2 class="disp">Your ticket</h2>
+    <div class="fg">
+      <div class="full"><label for="who">Name on ticket</label><input id="who" maxlength="30" required placeholder="Uncle Pete" autocomplete="name"></div>
+      <div class="full"><label for="pin">4-digit PIN (to edit your ticket later)</label><input id="pin" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="1234"></div>
+      <div class="full"><label for="fdate">Birth date</label><select id="fdate"></select></div>
+      <div><label for="lbs">Weight lb</label><input id="lbs" type="number" min="4" max="12" step="1" value="7" inputmode="numeric"></div>
+      <div><label for="oz">oz</label><input id="oz" type="number" min="0" max="15" step="1" value="12" inputmode="numeric"></div>
+      <div><label for="inch">Length in</label><input id="inch" type="number" min="16" max="25" step="0.25" value="20.5" inputmode="decimal"></div>
+      <div><label for="fname">Name</label><select id="fname"></select></div>
+    </div>
+    <button class="btn" id="go" type="submit">Place bet</button>
+    <button class="del" id="del" type="button">Delete my ticket</button>
+    <p class="msg" id="msg"></p>
+  </form>
+  <div class="tk">
+    <h2 class="disp" id="tkh">Positions</h2>
+    <div class="tickets" id="tickets"><div class="empty">Loading markets…</div></div>
+    <div id="settleBox"></div>
+  </div>
+</div>
+<p class="wrap note">For bragging rights only. No logins: your PIN is what protects your ticket. Scoring once he arrives: date up to 10 pts (minus 2 per day off), weight up to 10 (minus 1 per 2 oz), length up to 10 (minus 4 per inch), name 10 for a hit.</p>
+</section>
+
+<script>
+{
+const DUE=new Date(2026,11,15), START=new Date(2026,11,8), DAYS=15;
+const NAMES=[["Callum",.14],["Bodie",.13],["Barrett",.12],["Calloway",.09],["Merrit",.08],["Fletcher",.08],["Jonah",.07],["Sonny",.06],["Brane",.05],["Brewer",.04],["Duex",.03],["Sandy",.02],["Timmy",.02],["Field (any other)",.07]];
+const WT=[["Under 7 lb",0,112],["7 lb – 7 lb 7 oz",112,120],["7 lb 8 – 7 lb 15",120,128],["8 lb – 8 lb 7 oz",128,136],["8 lb 8 – 8 lb 15",136,144],["9 lb +",144,999]];
+const LN=[["Under 19\"",0,19],["19 – 19.75\"",19,20],["20 – 20.75\"",20,21],["21 – 21.75\"",21,22],["22\" +",22,99]];
+const erf=x=>{const t=1/(1+.3275911*Math.abs(x));const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-(x**2));return x<0?-y:y};
+const cdf=(x,m,s)=>.5*(1+erf((x-m)/(s*Math.SQRT2)));
+const odds=p=>{p=Math.min(.95,p*1.08);if(p>=.5){return "−"+Math.round(100*p/(1-p)/5)*5}const v=100*(1-p)/p;return "+"+(v>=1000?Math.round(v/50)*50:Math.round(v/10)*10)};
+const pct=p=>{const v=p*100;return v<1?"<1%":Math.round(v)+"%"};
+const price=p=>Math.min(99,Math.max(1,Math.round(p*108)))+"¢";
+const dkey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const parseK=k=>{const [y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d)};
+const fmtD=k=>parseK(k).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+
+// date market: normal around Dec 14, sd 5, conditioned on today or later
+const days=[];{const m=13.6,s=5;let tot=0;for(let i=0;i<DAYS;i++){const off=i+1;const p=cdf(off+.5,m-7,s)-cdf(off-.5,m-7,s);tot+=p;days.push({k:dkey(new Date(2026,11,8+i)),p})}
+ const tail=1-cdf(DAYS+.5,m-7,s);tot+=tail;days.forEach(d=>d.p/=tot);days.push({k:"later",p:tail/tot})}
+const wts=WT.map(([l,a,b])=>({l,a,b,p:cdf(b,125,15)-cdf(a,125,15)}));
+const lns=LN.map(([l,a,b])=>({l,a,b,p:cdf(b,20.4,1)-cdf(a,20.4,1)}));
+const API="https://script.google.com/macros/s/AKfycbypnqF2-xr1B6bV7eV9YyttbEhA17fylwMd3Nm-Pb_805Q79ol_pUWeXkffrqp-u9FbZg/exec";
+const ready=API.startsWith("https://");
+let bets=[],result=null,me="";
+const pick={date:dkey(DUE),name:"Callum"};
+const ls={get:k=>{try{return localStorage.getItem(k)||""}catch(_){return ""}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}}};
+async function api(params){const u=new URL(API);Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,v));const r=await fetch(u);if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}
+
+function renderClock(){const now=new Date();const t=new Date(now.getFullYear(),now.getMonth(),now.getDate());const d=Math.round((DUE-t)/864e5);
+ $("clock").innerHTML=`<div><b>${Math.abs(d)}</b><small>${d>=0?"Days to due date":"Days past due"}</small></div><div><b>${bets.length}</b><small>Positions</small></div>`}
+
+function count(fn){return bets.filter(fn).length}
+function render(){
+ const mx=Math.max(...days.map(d=>d.p));
+ $("strip").style.setProperty("--n",days.length);
+ $("strip").innerHTML=days.map(d=>{const later=d.k==="later";const dt=later?null:parseK(d.k);
+  return `<button type="button" class="day${d.k===pick.date?" on":""}${!later&&+dt===+DUE?" due":""}" data-d="${d.k}" aria-label="${later?"Dec 23 or later":fmtD(d.k)} ${pct(d.p)}"><span class="od">${pct(d.p)}</span><span class="bar" style="height:${Math.max(4,d.p/mx*78)}%"></span><span class="dl">${later?"<b>23+</b>":`<b>${dt.getDate()}</b>${dt.toLocaleDateString("en-US",{weekday:"narrow"})}`}</span></button>`}).join("");
+ const w=+$("lbs").value*16+ +$("oz").value, L=+$("inch").value;
+ $("wt").innerHTML=wts.map((x,i)=>`<button type="button" class="ln${w>=x.a&&w<x.b?" on":""}" data-w="${i}"><span>${x.l}<small>${count(b=>b.oz>=x.a&&b.oz<x.b)} positions</small></span><span class="pc">${pct(x.p)}</span><span class="o">Yes ${price(x.p)}</span></button>`).join("");
+ $("len").innerHTML=lns.map((x,i)=>`<button type="button" class="ln${L>=x.a&&L<x.b?" on":""}" data-l="${i}"><span>${x.l}<small>${count(b=>b.inch>=x.a&&b.inch<x.b)} positions</small></span><span class="pc">${pct(x.p)}</span><span class="o">Yes ${price(x.p)}</span></button>`).join("");
+ $("nm").innerHTML=NAMES.map(([n,p])=>`<button type="button" class="ln${pick.name===n?" on":""}" data-n="${esc(n)}"><span>${esc(n)}<small>${count(b=>b.name===n)} positions</small></span><span class="pc">${pct(p)}</span><span class="o">Yes ${price(p)}</span></button>`).join("");
+ $("fdate").value=pick.date;$("fname").value=pick.name;
+ renderClock();renderTickets();
+}
+function score(b){if(!result)return null;const dd=Math.abs((parseK(b.date==="later"?"2026-12-23":b.date)-parseK(result.date))/864e5);
+ return Math.max(0,10-2*dd)+Math.max(0,10-Math.abs(b.oz-result.oz)/2)+Math.max(0,10-4*Math.abs(b.inch-result.inch))+((b.name===result.name||(b.name.startsWith("Field")&&!NAMES.some(([n])=>n===result.name)))?10:0)}
+function renderTickets(){
+ const list=bets.map(b=>({...b,s:score(b)}));if(result)list.sort((a,b)=>b.s-a.s);
+ $("tkh").textContent=result?"Leaderboard":"Positions";
+ $("tickets").innerHTML=list.length?list.map((b,i)=>`<div class="t${b.key===me?" me":""}"><h3><span>${result?`${i+1}. `:""}${esc(b.who)}</span>${result?`<em>${b.s.toFixed(1)}</em>`:""}</h3><dl>
+  <dt>Date</dt><dd>${b.date==="later"?"Dec 23 or later":esc(fmtD(b.date))}</dd><dt>Weight</dt><dd>${Math.floor(b.oz/16)} lb ${b.oz%16} oz</dd><dt>Length</dt><dd>${esc(b.inch)}"</dd><dt>Name</dt><dd>${esc(b.name)}</dd></dl></div>`).join("")
+  :`<div class="empty">No positions yet. Be the first to take a side.</div>`;
+ $("final").innerHTML=result?`<div class="final"><b>Resolved: ${esc(result.name)} Bricks</b>${esc(fmtD(result.date))} · ${Math.floor(result.oz/16)} lb ${result.oz%16} oz · ${esc(result.inch)}" · market closed</div>`:"";
+ $("go").disabled=!!result||!ready;
+}
+$("fdate").innerHTML=days.map(d=>`<option value="${d.k}">${d.k==="later"?"Dec 23 or later":fmtD(d.k)}</option>`).join("");
+$("fname").innerHTML=NAMES.map(([n])=>`<option>${esc(n)}</option>`).join("");
+document.addEventListener("click",e=>{const t=e.target.closest("[data-d],[data-w],[data-l],[data-n]");if(!t)return;
+ if(t.dataset.d)pick.date=t.dataset.d;
+ if(t.dataset.n)pick.name=t.dataset.n;
+ if(t.dataset.w){const x=wts[+t.dataset.w];const mid=x.b>900?148:x.a===0?108:Math.round((x.a+x.b)/2);$("lbs").value=Math.floor(mid/16);$("oz").value=mid%16}
+ if(t.dataset.l){const x=lns[+t.dataset.l];$("inch").value=x.b>90?22.5:x.a===0?18.5:x.a+.5}
+ render()});
+["fdate","fname"].forEach(id=>$(id).addEventListener("change",()=>{pick.date=$("fdate").value;pick.name=$("fname").value;render()}));
+["lbs","oz","inch"].forEach(id=>$(id).addEventListener("input",render));
+
+$("slip").addEventListener("submit",async e=>{e.preventDefault();if(!ready){$("msg").textContent="The book isn't connected yet.";return}
+ const oz=+$("lbs").value*16+ +$("oz").value, inch=+$("inch").value, who=$("who").value.trim(), pin=$("pin").value.trim();
+ if(!who||!/^\d{4}$/.test(pin)||!(oz>=64&&oz<=200)||!(inch>=16&&inch<=25)){$("msg").textContent="Check your name, 4-digit PIN, weight and length.";return}
+ $("go").disabled=true;$("msg").textContent="Placing bet…";
+ try{const r=await api({action:"bet",who,pin,date:pick.date,oz,inch,name:pick.name});
+  if(r.ok){ls.set("bb_who",who);ls.set("bb_pin",pin);me=who.toLowerCase();$("msg").textContent=r.updated?"Ticket updated.":"Ticket placed. Use the same name and PIN to change it before he arrives.";$("go").textContent="Update ticket";await load()}
+  else $("msg").textContent=r.error||"That didn't save. Try again."}
+ catch(err){$("msg").textContent="Couldn't reach the book. Try again in a minute."}
+ $("go").disabled=!!result});
+
+$("del").addEventListener("click",async()=>{const b=$("del"),who=$("who").value.trim(),pin=$("pin").value.trim();
+ if(!ready||!who||!/^\d{4}$/.test(pin)){$("msg").textContent="Enter the name and PIN on the ticket you want to delete.";return}
+ if(!b.classList.contains("arm")){b.classList.add("arm");b.textContent="Tap again to delete "+who+"'s ticket";setTimeout(()=>{b.classList.remove("arm");b.textContent="Delete my ticket"},4000);return}
+ b.classList.remove("arm");b.textContent="Delete my ticket";$("msg").textContent="Deleting…";
+ try{const r=await api({action:"delete",who,pin});$("msg").textContent=r.ok?"Ticket deleted.":(r.error||"Didn't delete.");if(r.ok){$("go").textContent="Place bet";await load()}}
+ catch(_){$("msg").textContent="Couldn't reach the market."}});
+
+function settleForm(){if(location.hash!=="#admin"){$("settleBox").innerHTML="";return}
+ $("settleBox").innerHTML=`<form class="settle" id="sf"><h2 class="disp">${result?"Edit result":"Resolve market"}</h2><p style="margin:0 0 10px;color:var(--dim);font-size:14px">Admin only. Enter the real numbers and your passcode to close betting and score every ticket.</p>
+ <div class="fg"><div><label for="rd">Date</label><input id="rd" type="date" value="${result?esc(result.date):""}" required></div><div><label for="rn">Name</label><input id="rn" value="${result?esc(result.name):""}" required></div>
+ <div><label for="rl">Weight lb</label><input id="rl" type="number" value="${result?Math.floor(result.oz/16):""}" required></div><div><label for="ro">oz</label><input id="ro" type="number" min="0" max="15" value="${result?result.oz%16:""}" required></div>
+ <div><label for="ri">Length in</label><input id="ri" type="number" step="0.25" value="${result?esc(result.inch):""}" required></div><div><label for="rc">Passcode</label><input id="rc" type="password" required></div></div><button class="btn">Resolve and score</button><p class="msg" id="smsg"></p></form>`;
+ $("sf").addEventListener("submit",async e=>{e.preventDefault();$("smsg").textContent="Resolving…";
+  try{const r=await api({action:"settle",code:$("rc").value,date:$("rd").value,name:$("rn").value.trim(),oz:+$("rl").value*16+ +$("ro").value,inch:+$("ri").value});
+   $("smsg").textContent=r.ok?"Market resolved.":(r.error||"Didn't save.");if(r.ok)await load()}catch(_){$("smsg").textContent="Couldn't reach the book."}})}
+
+async function load(){if(!ready){$("tickets").innerHTML=`<div class="empty">Market not connected yet: paste your Apps Script URL into API at the top of the script.</div>`;return}
+ try{const r=await api({action:"list"});bets=(r.bets||[]).map(b=>({...b,oz:+b.oz,inch:+b.inch}));result=r.result||null;render();settleForm()}
+ catch(_){if(!bets.length)$("tickets").innerHTML=`<div class="empty">Can't reach the market right now. Retrying…</div>`}}
+$("who").value=ls.get("bb_who");$("pin").value=ls.get("bb_pin");me=$("who").value.toLowerCase();
+window.addEventListener("hashchange",settleForm);
+render();load();setInterval(load,30000);
+}
+</script>
+</body>
+</html>
