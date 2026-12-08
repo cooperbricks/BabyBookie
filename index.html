@@ -160,6 +160,15 @@ summary::-webkit-details-marker{display:none}
 .dbtns{display:flex;gap:8px}
 .dock button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 @media(max-width:600px){.btab{font-size:13px}.btab th{font-size:10px;padding:6px 5px}.btab td{padding:8px 5px}.btab td.who{min-width:5.5em}.btab td.nm{white-space:normal}.dock{font-size:13px}.dock button{padding:10px 12px;font-size:15px}}
+summary.mh{position:relative;padding-right:104px}
+summary.mh .tog{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 12px;font:700 13px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+summary.mh .tog::before{content:"Hide"}
+summary.mh .tog::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-135deg);margin-top:4px}
+details:not([open])>summary.mh .tog::before{content:"Show"}
+details:not([open])>summary.mh .tog::after{transform:rotate(45deg);margin-top:-3px}
+details:not([open])>summary.mh .tog{background:var(--go);border-color:var(--go);color:#06210f}
+summary.mh:hover .tog{border-color:var(--go)}
+.mkt>summary.mh h2::after,.tk>summary h2::after{content:none!important}
 .note{color:var(--dim);font-size:12px;margin-top:18px}
 @media(max-width:520px){.nav{display:none}.ln .o{width:4.8em}.mh{flex-direction:column;gap:2px}.mh p{text-align:left}}
 </style>
@@ -193,16 +202,16 @@ summary::-webkit-details-marker{display:none}
         <p class="read">Both brothers came 2 to 4 days early and just under 8 lb, about 20 inches long. On the same schedule, No. 3 lands Dec 11 to 13. Lines are set accordingly.</p>
       </section>
       <div class="tabs"><a href="#m-date">Birth date</a><a href="#m-size">Weight &amp; length</a><a href="#m-name">Name</a><a href="#m-pos">Open bets</a></div>
-      <details class="mkt" id="m-date" open><summary class="mh"><h2 class="disp">Birth date</h2><p id="sd">Exact day &middot; due date flagged</p></summary><div class="strip" id="strip"></div></details>
+      <details class="mkt" id="m-date" open><summary class="mh"><h2 class="disp">Birth date</h2><p id="sd">Exact day &middot; due date flagged</p><span class="tog" aria-hidden="true"></span></summary><div class="strip" id="strip"></div></details>
       <div class="two" id="m-size">
-        <details class="mkt" id="m-wt" open><summary class="mh"><h2 class="disp">Birth weight</h2><p id="sw">Range</p></summary><div class="lines" id="wt"></div></details>
-        <details class="mkt" id="m-len" open><summary class="mh"><h2 class="disp">Length</h2><p id="sl">Inches</p></summary><div class="lines" id="len"></div></details>
+        <details class="mkt" id="m-wt" open><summary class="mh"><h2 class="disp">Birth weight</h2><p id="sw">Range</p><span class="tog" aria-hidden="true"></span></summary><div class="lines" id="wt"></div></details>
+        <details class="mkt" id="m-len" open><summary class="mh"><h2 class="disp">Length</h2><p id="sl">Inches</p><span class="tog" aria-hidden="true"></span></summary><div class="lines" id="len"></div></details>
       </div>
-      <details class="mkt" id="m-name" style="margin-top:12px" open><summary class="mh"><h2 class="disp">First name</h2><p id="sn">Pick one or write in your own</p></summary><div class="lines names" id="nm"></div></details>
-      <section class="mkt tk" id="m-pos">
-        <div class="mh"><h2 class="disp"><span id="tkh">Open bets</span> <span class="cnt" id="tkn">0</span></h2><p id="tkp">Everyone's slips</p></div>
+      <details class="mkt" id="m-name" style="margin-top:12px" open><summary class="mh"><h2 class="disp">First name</h2><p id="sn">Pick one or write in your own</p><span class="tog" aria-hidden="true"></span></summary><div class="lines names" id="nm"></div></details>
+      <details class="mkt tk" id="m-pos" open>
+        <summary class="mh"><h2 class="disp"><span id="tkh">Open bets</span> <span class="cnt" id="tkn">0</span></h2><p id="tkp">Everyone's slips</p><span class="tog" aria-hidden="true"></span></summary>
         <div class="tickets" id="tickets"><div class="empty">Loading the book…</div></div>
-      </section>
+      </details>
       <div id="settleBox"></div>
     </main>
     <div class="dock" id="dock" hidden><span id="dockTxt">Slip · 0/4 picks</span><span class="dbtns"><button type="button" id="dockBets" class="ghost">Open bets</button><button type="button" id="dockBtn">View slip</button></span></div>
@@ -325,7 +334,7 @@ function advance(from){if(!mob())return;const st=state(),done={"m-date":st.legs.
  $(from).open=false;const next=ORDER.find(id=>!done[id]);
  if(next){$(next).open=true;$(next).scrollIntoView({behavior:"smooth",block:"start"})}else $("slip").scrollIntoView({behavior:"smooth",block:"start"})}
 if(mob()){["m-wt","m-len","m-name"].forEach(id=>$(id).open=false);$("dock").hidden=false}
-$("dockBets").addEventListener("click",()=>{$("m-pos").scrollIntoView({behavior:"smooth",block:"start"})});
+$("dockBets").addEventListener("click",()=>{$("m-pos").open=true;$("m-pos").scrollIntoView({behavior:"smooth",block:"start"})});
 $("dockBtn").addEventListener("click",()=>$("slip").scrollIntoView({behavior:"smooth",block:"start"}));
 document.querySelectorAll(".tabs a").forEach(a=>a.addEventListener("click",()=>{const id=a.getAttribute("href").slice(1);if(id==="m-size"){$("m-wt").open=true;$("m-len").open=true}else if($(id).tagName==="DETAILS")$(id).open=true}));
 const dockObs=new IntersectionObserver(es=>es.forEach(en=>{if(mob())$("dock").hidden=en.isIntersecting}));dockObs.observe($("slip"));
