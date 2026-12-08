@@ -103,6 +103,18 @@ input:focus,select:focus{outline:2px solid var(--go);outline-offset:-1px}
 .settle .btn{background:var(--gold);color:#1a1300}
 .final{background:var(--gold);color:#1a1300;border-radius:10px;padding:14px 18px;margin-bottom:14px;font-weight:600}
 .final b{font:800 28px "Barlow Condensed",sans-serif;text-transform:uppercase;display:block}
+.pk.need span,.pk.need b{color:var(--dim);font-weight:500}
+.pk.need b::before{content:"Pick one"}
+.pk .ok{color:var(--go);margin-right:6px}
+.wi{margin-top:8px}
+.pot{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);cursor:pointer;text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink);font-weight:600}
+.pot input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--go)}
+.pot small{display:block;color:var(--dim);font-weight:500;font-size:13px}
+.venmo{margin-top:8px;padding:12px;border-radius:8px;background:var(--gobg);border:1px solid var(--go);font-size:14px}
+.venmo b{color:var(--go);font-size:16px}
+.venmo a{color:var(--go);font-weight:700}
+.tag{font-size:11px;font-weight:800;text-transform:uppercase;background:var(--gold);color:#1a1300;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.wtag{background:var(--go);color:#06210f}
 .note{color:var(--dim);font-size:12px;margin-top:18px}
 @media(max-width:520px){.nav{display:none}.ln .o{width:4.8em}.mh{flex-direction:column;gap:2px}.mh p{text-align:left}}
 </style>
@@ -114,7 +126,7 @@ input:focus,select:focus{outline:2px solid var(--go);outline-offset:-1px}
   <div>
     <p class="crumb">Births &rsaquo; Bricks Family &rsaquo; Boy No. 3</p>
     <h1 class="disp">Baby Bricks No. 3</h1>
-    <p class="sub">Due December 15. Tap any odds to add it to your slip. One slip per person, editable with your PIN until he arrives.</p>
+    <p class="sub">Due December 15. Tap odds to build your slip: date, weight, length and name. Optional $5 buy-in, winner takes the pot.</p>
   </div>
   <div class="clock" id="clock"></div>
 </div></header>
@@ -129,7 +141,7 @@ input:focus,select:focus{outline:2px solid var(--go);outline-offset:-1px}
         <div class="mkt"><div class="mh"><h2 class="disp">Birth weight</h2><p>Range</p></div><div class="lines" id="wt"></div></div>
         <div class="mkt"><div class="mh"><h2 class="disp">Length</h2><p>Inches</p></div><div class="lines" id="len"></div></div>
       </div>
-      <div class="mkt" id="m-name" style="margin-top:12px"><div class="mh"><h2 class="disp">First name</h2><p>Mom and Dad hold the inside info</p></div><div class="lines names" id="nm"></div></div>
+      <div class="mkt" id="m-name" style="margin-top:12px"><div class="mh"><h2 class="disp">First name</h2><p>Pick one or write in your own</p></div><div class="lines names" id="nm"></div></div>
       <div class="tk" id="m-pos">
         <h2 class="disp" id="tkh">Open bets</h2>
         <div class="tickets" id="tickets"><div class="empty">Loading the book…</div></div>
@@ -137,113 +149,134 @@ input:focus,select:focus{outline:2px solid var(--go);outline-offset:-1px}
       </div>
     </main>
     <aside class="side">
-      <form class="slip" id="slip">
-        <div class="mh"><h2 class="disp">Bet slip</h2><p id="legs">4-leg parlay</p></div>
+      <form class="slip" id="slip" novalidate>
+        <div class="mh"><h2 class="disp">Bet slip</h2><p id="legs">0 of 4 picks</p></div>
         <div class="sbody">
           <div class="picks" id="picks"></div>
           <div class="fg">
-            <div class="full"><label for="who">Name on slip</label><input id="who" maxlength="30" required placeholder="Uncle Pete" autocomplete="name"></div>
-            <div class="full"><label for="pin">4-digit PIN (to edit later)</label><input id="pin" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="1234"></div>
+            <div class="full"><label for="who">Your name</label><input id="who" maxlength="30" placeholder="Uncle Pete" autocomplete="name"></div>
+            <div class="full"><label for="pin">4-digit PIN (to edit later)</label><input id="pin" inputmode="numeric" maxlength="4" placeholder="1234"></div>
             <div class="full"><label for="fdate">Birth date</label><select id="fdate"></select></div>
-            <div><label for="lbs">Weight lb</label><input id="lbs" type="number" min="4" max="12" step="1" value="7" inputmode="numeric"></div>
-            <div><label for="oz">oz</label><input id="oz" type="number" min="0" max="15" step="1" value="12" inputmode="numeric"></div>
-            <div><label for="inch">Length in</label><input id="inch" type="number" min="16" max="25" step="0.25" value="20.5" inputmode="decimal"></div>
-            <div><label for="fname">Name</label><select id="fname"></select></div>
+            <div><label for="lbs">Weight lb</label><input id="lbs" type="number" min="4" max="12" step="1" placeholder="7" inputmode="numeric"></div>
+            <div><label for="oz">oz</label><input id="oz" type="number" min="0" max="15" step="1" placeholder="8" inputmode="numeric"></div>
+            <div><label for="inch">Length in</label><input id="inch" type="number" min="16" max="25" step="0.25" placeholder="20.5" inputmode="decimal"></div>
+            <div><label for="fname">Baby's name</label><select id="fname"></select></div>
+            <div class="full wi" id="wiBox" hidden><label for="wname">Write in a name</label><input id="wname" maxlength="30" placeholder="Your guess"></div>
           </div>
-          <button class="btn" id="go" type="submit">Place bet</button>
+          <label class="pot" for="inpot"><input type="checkbox" id="inpot"><span>I'm in for $5<small>Winner takes the whole pot</small></span></label>
+          <div class="venmo" id="venmo" hidden>Venmo <b>$5</b> to <b>@cooperbricks</b> with the note "Baby Bricks".<br><a href="https://venmo.com/u/cooperbricks">Open Venmo</a> &middot; Cooper confirms entries.</div>
+          <button class="btn" id="go" type="submit" disabled>Place bet</button>
           <button class="del" id="del" type="button">Delete my ticket</button>
           <p class="msg" id="msg"></p>
         </div>
       </form>
     </aside>
   </div>
-  <p class="note">For bragging rights only. No logins: your PIN protects your slip. Scoring once he arrives: date up to 10 pts (minus 2 per day off), weight up to 10 (minus 1 per 2 oz), length up to 10 (minus 4 per inch), name 10 for a hit.</p>
+  <p class="note">Optional $5 entry via Venmo to @cooperbricks; the top-scoring paid entry takes the whole pot. No logins: your PIN protects your slip. Scoring once he arrives: date up to 10 pts (minus 2 per day off), weight up to 10 (minus 1 per 2 oz), length up to 10 (minus 4 per inch), name 10 for a hit.</p>
 </div></section>
 
 <script>
 {
-const DUE=new Date(2026,11,15), START=new Date(2026,11,8), DAYS=15;
-const NAMES=[["Callum",.14],["Bodie",.13],["Barrett",.12],["Calloway",.09],["Merrit",.08],["Fletcher",.08],["Jonah",.07],["Sonny",.06],["Brane",.05],["Brewer",.04],["Duex",.03],["Sandy",.02],["Timmy",.02],["Field (any other)",.07]];
+const DUE=new Date(2026,11,15), DAYS=15, ENTRY=5, WRITE="__write";
+const NAMES=[["Callum",.14],["Bodie",.13],["Barrett",.12],["Calloway",.09],["Merrit",.08],["Fletcher",.08],["Jonah",.07],["Sonny",.06],["Brane",.05],["Brewer",.04],["Duex",.03],["Sandy",.02],["Timmy",.02]];
+const WRITE_P=.05;
 const WT=[["Under 7 lb",0,112],["7 lb – 7 lb 7 oz",112,120],["7 lb 8 – 7 lb 15",120,128],["8 lb – 8 lb 7 oz",128,136],["8 lb 8 – 8 lb 15",136,144],["9 lb +",144,999]];
 const LN=[["Under 19\"",0,19],["19 – 19.75\"",19,20],["20 – 20.75\"",20,21],["21 – 21.75\"",21,22],["22\" +",22,99]];
 const erf=x=>{const t=1/(1+.3275911*Math.abs(x));const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-(x**2));return x<0?-y:y};
 const cdf=(x,m,s)=>.5*(1+erf((x-m)/(s*Math.SQRT2)));
 const odds=p=>{p=Math.min(.95,p*1.08);if(p>=.5){return "−"+Math.round(100*p/(1-p)/5)*5}const v=100*(1-p)/p;return "+"+(v>=1000?Math.round(v/50)*50:Math.round(v/10)*10)};
-const pct=p=>{const v=p*100;return v<1?"<1%":Math.round(v)+"%"};
-const price=p=>Math.min(99,Math.max(1,Math.round(p*108)))+"¢";
 const dkey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const parseK=k=>{const [y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d)};
 const fmtD=k=>parseK(k).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
+const known=n=>NAMES.some(([k])=>k.toLowerCase()===String(n).toLowerCase());
 
-// date market: normal around Dec 14, sd 5, conditioned on today or later
 const days=[];{const m=13.6,s=5;let tot=0;for(let i=0;i<DAYS;i++){const off=i+1;const p=cdf(off+.5,m-7,s)-cdf(off-.5,m-7,s);tot+=p;days.push({k:dkey(new Date(2026,11,8+i)),p})}
  const tail=1-cdf(DAYS+.5,m-7,s);tot+=tail;days.forEach(d=>d.p/=tot);days.push({k:"later",p:tail/tot})}
 const wts=WT.map(([l,a,b])=>({l,a,b,p:cdf(b,125,15)-cdf(a,125,15)}));
 const lns=LN.map(([l,a,b])=>({l,a,b,p:cdf(b,20.4,1)-cdf(a,20.4,1)}));
 const API="https://script.google.com/macros/s/AKfycbypnqF2-xr1B6bV7eV9YyttbEhA17fylwMd3Nm-Pb_805Q79ol_pUWeXkffrqp-u9FbZg/exec";
 const ready=API.startsWith("https://");
-let bets=[],result=null,me="";
-const pick={date:dkey(DUE),name:"Callum"};
+let bets=[],result=null,me="",busy=false;
+const pick={date:"",name:""};
 const ls={get:k=>{try{return localStorage.getItem(k)||""}catch(_){return ""}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}}};
 async function api(params){const u=new URL(API);Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,v));const r=await fetch(u);if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}
 
-function renderClock(){const now=new Date();const t=new Date(now.getFullYear(),now.getMonth(),now.getDate());const d=Math.round((DUE-t)/864e5);
- $("clock").innerHTML=`<div><b>${Math.abs(d)}</b><small>${d>=0?"Days to due":"Days past due"}</small></div><div><b>${bets.length}</b><small>Bets placed</small></div>`}
-
 const bl=n=>n+(n===1?" bet":" bets");
-function count(fn){return bets.filter(fn).length}
+const count=fn=>bets.filter(fn).length;
+const potN=()=>count(b=>b.in);
+const wOz=()=>{const l=$("lbs").value,o=$("oz").value;return l===""?null:(+l)*16+(o===""?0:+o)};
+const lIn=()=>$("inch").value===""?null:+$("inch").value;
+const babyName=()=>pick.name===WRITE?$("wname").value.trim():pick.name;
+
+function state(){
+ const w=wOz(),L=lIn(),who=$("who").value.trim(),pin=$("pin").value.trim(),nm=babyName();
+ const legs={date:!!pick.date,weight:w!==null&&w>=64&&w<=200,length:L!==null&&L>=16&&L<=25,name:!!nm};
+ const n=Object.values(legs).filter(Boolean).length;
+ const miss=[];if(!legs.date)miss.push("birth date");if(!legs.weight)miss.push("weight");if(!legs.length)miss.push("length");if(!legs.name)miss.push("baby's name");if(!who)miss.push("your name");if(!/^\d{4}$/.test(pin))miss.push("4-digit PIN");
+ return {w,L,who,pin,nm,legs,n,miss};
+}
 function render(){
- const mx=Math.max(...days.map(d=>d.p));
+ const st=state(),{w,L}=st;
+ $("clock").innerHTML=(()=>{const now=new Date();const t=new Date(now.getFullYear(),now.getMonth(),now.getDate());const d=Math.round((DUE-t)/864e5);
+  return `<div><b>${Math.abs(d)}</b><small>${d>=0?"Days to due":"Days past due"}</small></div><div><b>${bets.length}</b><small>Bets placed</small></div><div><b>$${potN()*ENTRY}</b><small>Pot</small></div>`})();
  $("strip").innerHTML=days.map(d=>{const later=d.k==="later";const dt=later?null:parseK(d.k);
   return `<button type="button" class="day${d.k===pick.date?" on":""}${!later&&+dt===+DUE?" due":""}" data-d="${d.k}"><span class="dl">${later?"Dec 23+":esc(dt.toLocaleDateString("en-US",{weekday:"short",day:"numeric"}))}</span><span class="od">${odds(d.p)}</span></button>`}).join("");
- const w=+$("lbs").value*16+ +$("oz").value, L=+$("inch").value;
- $("wt").innerHTML=wts.map((x,i)=>`<button type="button" class="ln${w>=x.a&&w<x.b?" on":""}" data-w="${i}"><span>${x.l}<small>${bl(count(b=>b.oz>=x.a&&b.oz<x.b))}</small></span><span class="o">${odds(x.p)}</span></button>`).join("");
- $("len").innerHTML=lns.map((x,i)=>`<button type="button" class="ln${L>=x.a&&L<x.b?" on":""}" data-l="${i}"><span>${x.l}<small>${bl(count(b=>b.inch>=x.a&&b.inch<x.b))}</small></span><span class="o">${odds(x.p)}</span></button>`).join("");
- $("nm").innerHTML=NAMES.map(([n,p])=>`<button type="button" class="ln${pick.name===n?" on":""}" data-n="${esc(n)}"><span>${esc(n)}<small>${bl(count(b=>b.name===n))}</small></span><span class="o">${odds(p)}</span></button>`).join("");
- $("fdate").value=pick.date;$("fname").value=pick.name;
- renderClock();renderTickets();
- const wb=wts.find(x=>w>=x.a&&w<x.b),lb=lns.find(x=>L>=x.a&&L<x.b),dd=days.find(x=>x.k===pick.date),nn=NAMES.find(([n])=>n===pick.name);
- $("picks").innerHTML=[["Date",pick.date==="later"?"Dec 23+":fmtD(pick.date),dd&&odds(dd.p)],["Weight",Math.floor(w/16)+" lb "+(w%16)+" oz",wb&&odds(wb.p)],["Length",L+'"',lb&&odds(lb.p)],["Name",pick.name,nn&&odds(nn[1])]].map(([k,v,o])=>`<div class="pk"><span>${k}</span><b>${esc(v)} &nbsp;<em style="font-style:normal;color:var(--go)">${esc(o||"")}</em></b></div>`).join("");
+ $("wt").innerHTML=wts.map((x,i)=>`<button type="button" class="ln${w!==null&&w>=x.a&&w<x.b?" on":""}" data-w="${i}"><span>${x.l}<small>${bl(count(b=>b.oz>=x.a&&b.oz<x.b))}</small></span><span class="o">${odds(x.p)}</span></button>`).join("");
+ $("len").innerHTML=lns.map((x,i)=>`<button type="button" class="ln${L!==null&&L>=x.a&&L<x.b?" on":""}" data-l="${i}"><span>${x.l}<small>${bl(count(b=>b.inch>=x.a&&b.inch<x.b))}</small></span><span class="o">${odds(x.p)}</span></button>`).join("");
+ const wiN=bets.filter(b=>!known(b.name)).map(b=>b.name);
+ $("nm").innerHTML=NAMES.map(([n,p])=>`<button type="button" class="ln${pick.name===n?" on":""}" data-n="${esc(n)}"><span>${esc(n)}<small>${bl(count(b=>b.name.toLowerCase()===n.toLowerCase()))}</small></span><span class="o">${odds(p)}</span></button>`).join("")
+  +`<button type="button" class="ln${pick.name===WRITE?" on":""}" data-n="${WRITE}"><span>Write-in<small>${wiN.length?esc([...new Set(wiN)].slice(0,4).join(", ")):"Type your own"}</small></span><span class="o">${odds(WRITE_P)}</span></button>`;
+ $("fdate").value=pick.date;$("fname").value=pick.name;$("wiBox").hidden=pick.name!==WRITE;
+ const dd=days.find(x=>x.k===pick.date),wb=w!==null&&wts.find(x=>w>=x.a&&w<x.b),lb=L!==null&&lns.find(x=>L>=x.a&&L<x.b),nn=pick.name===WRITE?[0,WRITE_P]:NAMES.find(([n])=>n===pick.name);
+ const rows=[["Date",st.legs.date,()=>pick.date==="later"?"Dec 23+":fmtD(pick.date),dd&&odds(dd.p)],["Weight",st.legs.weight,()=>Math.floor(w/16)+" lb "+(w%16)+" oz",wb&&odds(wb.p)],["Length",st.legs.length,()=>L+'"',lb&&odds(lb.p)],["Name",st.legs.name,()=>st.nm,nn&&odds(nn[1])]];
+ $("picks").innerHTML=rows.map(([k,ok,v,o])=>ok?`<div class="pk"><span><i class="ok">✓</i>${k}</span><b>${esc(v())} &nbsp;<em style="font-style:normal;color:var(--go)">${esc(o||"")}</em></b></div>`:`<div class="pk need"><span>${k}</span><b></b></div>`).join("");
+ $("legs").textContent=st.n===4?"4-leg parlay":`${st.n} of 4 picks`;
+ $("go").disabled=busy||!!result||!ready||st.miss.length>0;
+ $("go").textContent=result?"Betting closed":st.miss.length?(st.miss.length===1?"Add "+st.miss[0]:"Add "+st.miss.length+" more"):$("go").dataset.upd?"Update ticket":"Place bet";
+ $("venmo").hidden=!$("inpot").checked;
+ renderTickets();
 }
 function score(b){if(!result)return null;const dd=Math.abs((parseK(b.date==="later"?"2026-12-23":b.date)-parseK(result.date))/864e5);
- return Math.max(0,10-2*dd)+Math.max(0,10-Math.abs(b.oz-result.oz)/2)+Math.max(0,10-4*Math.abs(b.inch-result.inch))+((b.name===result.name||(b.name.startsWith("Field")&&!NAMES.some(([n])=>n===result.name)))?10:0)}
+ return Math.max(0,10-2*dd)+Math.max(0,10-Math.abs(b.oz-result.oz)/2)+Math.max(0,10-4*Math.abs(b.inch-result.inch))+(b.name.trim().toLowerCase()===String(result.name).trim().toLowerCase()?10:0)}
 function renderTickets(){
  const list=bets.map(b=>({...b,s:score(b)}));if(result)list.sort((a,b)=>b.s-a.s);
+ const win=result&&list.find(b=>b.in);
  $("tkh").textContent=result?"Leaderboard":"Open bets";
- $("tickets").innerHTML=list.length?list.map((b,i)=>`<div class="t${b.key===me?" me":""}"><h3><span>${result?`${i+1}. `:""}${esc(b.who)}</span>${result?`<em>${b.s.toFixed(1)}</em>`:""}</h3><dl>
+ $("tickets").innerHTML=list.length?list.map((b,i)=>`<div class="t${b.key===me?" me":""}"><h3><span>${result?`${i+1}. `:""}${esc(b.who)}${b.in?`<span class="tag">$${ENTRY} pot</span>`:""}${win&&b===win?`<span class="tag wtag">Wins $${potN()*ENTRY}</span>`:""}</span>${result?`<em>${b.s.toFixed(1)}</em>`:""}</h3><dl>
   <dt>Date</dt><dd>${b.date==="later"?"Dec 23 or later":esc(fmtD(b.date))}</dd><dt>Weight</dt><dd>${Math.floor(b.oz/16)} lb ${b.oz%16} oz</dd><dt>Length</dt><dd>${esc(b.inch)}"</dd><dt>Name</dt><dd>${esc(b.name)}</dd></dl></div>`).join("")
   :`<div class="empty">No bets yet. Be the first on the board.</div>`;
- $("final").innerHTML=result?`<div class="final"><b>Final: ${esc(result.name)} Bricks</b>${esc(fmtD(result.date))} · ${Math.floor(result.oz/16)} lb ${result.oz%16} oz · ${esc(result.inch)}" · all bets graded</div>`:"";
- $("go").disabled=!!result||!ready;
+ $("final").innerHTML=result?`<div class="final"><b>Final: ${esc(result.name)} Bricks</b>${esc(fmtD(result.date))} · ${Math.floor(result.oz/16)} lb ${result.oz%16} oz · ${esc(result.inch)}"${win?` · ${esc(win.who)} wins the $${potN()*ENTRY} pot`:""}</div>`:"";
 }
-$("fdate").innerHTML=days.map(d=>`<option value="${d.k}">${d.k==="later"?"Dec 23 or later":fmtD(d.k)}</option>`).join("");
-$("fname").innerHTML=NAMES.map(([n])=>`<option>${esc(n)}</option>`).join("");
+$("fdate").innerHTML=`<option value="">Choose a day</option>`+days.map(d=>`<option value="${d.k}">${d.k==="later"?"Dec 23 or later":fmtD(d.k)}</option>`).join("");
+$("fname").innerHTML=`<option value="">Choose a name</option>`+NAMES.map(([n])=>`<option value="${esc(n)}">${esc(n)}</option>`).join("")+`<option value="${WRITE}">Write in a name…</option>`;
 document.addEventListener("click",e=>{const t=e.target.closest("[data-d],[data-w],[data-l],[data-n]");if(!t)return;
  if(t.dataset.d)pick.date=t.dataset.d;
- if(t.dataset.n)pick.name=t.dataset.n;
+ if(t.dataset.n){pick.name=t.dataset.n;if(pick.name===WRITE)setTimeout(()=>$("wname").focus(),0)}
  if(t.dataset.w){const x=wts[+t.dataset.w];const mid=x.b>900?148:x.a===0?108:Math.round((x.a+x.b)/2);$("lbs").value=Math.floor(mid/16);$("oz").value=mid%16}
  if(t.dataset.l){const x=lns[+t.dataset.l];$("inch").value=x.b>90?22.5:x.a===0?18.5:x.a+.5}
  render()});
-["fdate","fname"].forEach(id=>$(id).addEventListener("change",()=>{pick.date=$("fdate").value;pick.name=$("fname").value;render()}));
-["lbs","oz","inch"].forEach(id=>$(id).addEventListener("input",render));
+$("fdate").addEventListener("change",()=>{pick.date=$("fdate").value;render()});
+$("fname").addEventListener("change",()=>{pick.name=$("fname").value;render();if(pick.name===WRITE)$("wname").focus()});
+["lbs","oz","inch","who","pin","wname"].forEach(id=>$(id).addEventListener("input",render));
+$("inpot").addEventListener("change",render);
 
-$("slip").addEventListener("submit",async e=>{e.preventDefault();if(!ready){$("msg").textContent="The book isn't connected yet.";return}
- const oz=+$("lbs").value*16+ +$("oz").value, inch=+$("inch").value, who=$("who").value.trim(), pin=$("pin").value.trim();
- if(!who||!/^\d{4}$/.test(pin)||!(oz>=64&&oz<=200)||!(inch>=16&&inch<=25)){$("msg").textContent="Check your name, 4-digit PIN, weight and length.";return}
- $("go").disabled=true;$("msg").textContent="Placing bet…";
- try{const r=await api({action:"bet",who,pin,date:pick.date,oz,inch,name:pick.name});
-  if(r.ok){ls.set("bb_who",who);ls.set("bb_pin",pin);me=who.toLowerCase();$("msg").textContent=r.updated?"Ticket updated.":"Ticket placed. Use the same name and PIN to change it before he arrives.";$("go").textContent="Update ticket";await load()}
+$("slip").addEventListener("submit",async e=>{e.preventDefault();const st=state();
+ if(st.miss.length){$("msg").textContent="Still need: "+st.miss.join(", ")+".";return}
+ busy=true;render();$("msg").textContent="Placing bet…";
+ try{const r=await api({action:"bet",who:st.who,pin:st.pin,date:pick.date,oz:st.w,inch:st.L,name:st.nm,in:$("inpot").checked?"1":""});
+  if(r.ok){ls.set("bb_who",st.who);ls.set("bb_pin",st.pin);me=st.who.toLowerCase();$("go").dataset.upd="1";
+   $("msg").textContent=(r.updated?"Ticket updated.":"Ticket placed.")+($("inpot").checked?" Don't forget your $5 Venmo to @cooperbricks.":" Use the same name and PIN to change it before he arrives.");await load()}
   else $("msg").textContent=r.error||"That didn't save. Try again."}
  catch(err){$("msg").textContent="Couldn't reach the book. Try again in a minute."}
- $("go").disabled=!!result});
+ busy=false;render()});
 
 $("del").addEventListener("click",async()=>{const b=$("del"),who=$("who").value.trim(),pin=$("pin").value.trim();
  if(!ready||!who||!/^\d{4}$/.test(pin)){$("msg").textContent="Enter the name and PIN on the ticket you want to delete.";return}
  if(!b.classList.contains("arm")){b.classList.add("arm");b.textContent="Tap again to delete "+who+"'s ticket";setTimeout(()=>{b.classList.remove("arm");b.textContent="Delete my ticket"},4000);return}
  b.classList.remove("arm");b.textContent="Delete my ticket";$("msg").textContent="Deleting…";
- try{const r=await api({action:"delete",who,pin});$("msg").textContent=r.ok?"Ticket deleted.":(r.error||"Didn't delete.");if(r.ok){$("go").textContent="Place bet";await load()}}
+ try{const r=await api({action:"delete",who,pin});$("msg").textContent=r.ok?"Ticket deleted.":(r.error||"Didn't delete.");if(r.ok){delete $("go").dataset.upd;await load()}}
  catch(_){$("msg").textContent="Couldn't reach the book."}});
 
 function settleForm(){if(location.hash!=="#admin"){$("settleBox").innerHTML="";return}
@@ -251,16 +284,16 @@ function settleForm(){if(location.hash!=="#admin"){$("settleBox").innerHTML="";r
  <div class="fg"><div><label for="rd">Date</label><input id="rd" type="date" value="${result?esc(result.date):""}" required></div><div><label for="rn">Name</label><input id="rn" value="${result?esc(result.name):""}" required></div>
  <div><label for="rl">Weight lb</label><input id="rl" type="number" value="${result?Math.floor(result.oz/16):""}" required></div><div><label for="ro">oz</label><input id="ro" type="number" min="0" max="15" value="${result?result.oz%16:""}" required></div>
  <div><label for="ri">Length in</label><input id="ri" type="number" step="0.25" value="${result?esc(result.inch):""}" required></div><div><label for="rc">Passcode</label><input id="rc" type="password" required></div></div><button class="btn">Grade all bets</button><p class="msg" id="smsg"></p></form>`;
- $("sf").addEventListener("submit",async e=>{e.preventDefault();$("smsg").textContent="Resolving…";
+ $("sf").addEventListener("submit",async e=>{e.preventDefault();$("smsg").textContent="Grading…";
   try{const r=await api({action:"settle",code:$("rc").value,date:$("rd").value,name:$("rn").value.trim(),oz:+$("rl").value*16+ +$("ro").value,inch:+$("ri").value});
    $("smsg").textContent=r.ok?"Book graded.":(r.error||"Didn't save.");if(r.ok)await load()}catch(_){$("smsg").textContent="Couldn't reach the book."}})}
 
-async function load(){if(!ready){$("tickets").innerHTML=`<div class="empty">Book not connected yet: paste your Apps Script URL into API at the top of the script.</div>`;return}
- try{const r=await api({action:"list"});bets=(r.bets||[]).map(b=>({...b,oz:+b.oz,inch:+b.inch}));result=r.result||null;render();settleForm()}
+async function load(){if(!ready)return;
+ try{const r=await api({action:"list"});bets=(r.bets||[]).map(b=>({...b,name:String(b.name||""),oz:+b.oz,inch:+b.inch,in:b.in===true||b.in==="1"}));const had=!!result;result=r.result||null;render();if(had!==!!result||location.hash==="#admin"&&!$("sf"))settleForm()}
  catch(_){if(!bets.length)$("tickets").innerHTML=`<div class="empty">Can't reach the book right now. Retrying…</div>`}}
 $("who").value=ls.get("bb_who");$("pin").value=ls.get("bb_pin");me=$("who").value.toLowerCase();
 window.addEventListener("hashchange",settleForm);
-render();load();setInterval(load,30000);
+render();settleForm();load();setInterval(load,30000);
 }
 </script>
 </body>
