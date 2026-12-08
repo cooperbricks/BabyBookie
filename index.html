@@ -156,6 +156,71 @@ summary::-webkit-details-marker{display:none}
 .t{position:relative;overflow:hidden}
 .t.unpaid::after{content:"UNPAID";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-24deg);color:rgba(255,93,108,.42);border:3px solid rgba(255,93,108,.42);border-radius:6px;padding:0 10px;font:800 38px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.12em;pointer-events:none;white-space:nowrap}
 .ln.wi>span:first-child small{color:var(--gold)}
+[hidden]{display:none!important}
+.rs{display:grid;gap:16px}
+.pv{background:var(--panel2);border:1px dashed var(--gold);color:var(--gold);border-radius:8px;padding:10px 14px;font-weight:600;font-size:14px}
+.hero{background:linear-gradient(135deg,#ffc93c,#f0a91c);color:#1a1300;border-radius:14px;padding:clamp(18px,3vw,30px);display:grid;gap:14px}
+.hero .k{font:800 14px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.08em;opacity:.75}
+.hero h2{margin:0;font-size:clamp(40px,7vw,68px)}
+.hero .st{display:flex;flex-wrap:wrap;gap:10px 28px}
+.hero .st div{display:grid}
+.hero .st b{font:800 26px "Barlow Condensed",sans-serif}
+.hero .st small{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;opacity:.7}
+.potw{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--gobg);border:1px solid var(--go);border-radius:12px;padding:14px 18px}
+.potw b{font:800 26px "Barlow Condensed",sans-serif;color:var(--go);text-transform:uppercase}
+.potw span{color:var(--dim);font-size:14px}
+.pod{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}
+.pc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;display:grid;gap:4px}
+.pc.p1{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold);padding-block:24px}
+.pc .md{width:38px;height:38px;border-radius:50%;margin:0 auto 4px;display:grid;place-items:center;font:800 20px "Barlow Condensed",sans-serif;color:#1a1300;background:#c9d3e0}
+.pc.p1 .md{background:var(--gold);width:46px;height:46px;font-size:24px}
+.pc.p3 .md{background:#d79a62}
+.pc .nm{font-weight:700;font-size:17px;overflow-wrap:anywhere}
+.pc .tot{font:800 34px "Barlow Condensed",sans-serif;color:var(--gold);line-height:1}
+.pc.p1 .tot{font-size:44px}
+.pc .sub{color:var(--dim);font-size:12px}
+.aw{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.awc{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--go);border-radius:10px;padding:12px 14px;display:grid;gap:2px}
+.awc small{color:var(--dim);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.awc b{font-size:17px;overflow-wrap:anywhere}
+.awc span{color:var(--dim);font-size:13px}
+.lb{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.lb .mh h2{font-size:22px}
+.lr{display:grid;grid-template-columns:44px minmax(0,1.4fr) repeat(4,minmax(0,1fr)) 64px;gap:10px;align-items:center;padding:10px 16px;border-top:1px solid var(--line)}
+.lr.hd{background:var(--panel2);border-top:0;color:var(--dim);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding-block:8px}
+.lr .rk{font:800 22px "Barlow Condensed",sans-serif;color:var(--dim)}
+.lr.top .rk{color:var(--gold)}
+.lr .who{font-weight:700;overflow-wrap:anywhere}
+.lr .who small{display:block;font-size:12px;font-weight:600;color:var(--dim)}
+.lr .who small.in{color:var(--gold)}
+.lr .c{display:grid;line-height:1.2}
+.lr .c span{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lr .c i{font-style:normal;font-size:13px;color:var(--dim);font-weight:700}
+.lr .c.best i{color:var(--gold)}
+.lr .c.zero i{color:#5b6880}
+.lr .c em{display:none}
+.lr .tt{font:800 26px "Barlow Condensed",sans-serif;text-align:right;color:var(--ink)}
+.lr.top .tt{color:var(--gold)}
+.lr.me{background:color-mix(in srgb,var(--gold) 9%,transparent)}
+.lr.win{background:color-mix(in srgb,var(--go) 12%,transparent)}
+.how{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.how h3{margin:0 0 8px;font:700 20px "Barlow Condensed",sans-serif;text-transform:uppercase}
+.how ul{margin:0;padding-left:18px;color:var(--dim);display:grid;gap:4px;font-size:14px}
+.how b{color:var(--ink)}
+@media(max-width:760px){.aw{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lr.hd{display:none}
+ .lr{grid-template-columns:34px minmax(0,1fr) auto;row-gap:8px}
+ .lr .c{grid-row:2;background:var(--panel2);border-radius:6px;padding:6px 8px}
+ .lr .c em{display:block;font-style:normal;font-size:10px;font-weight:700;text-transform:uppercase;color:var(--dim);letter-spacing:.04em}
+ .lr .cs{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .lr .tt{grid-column:3;grid-row:1}
+ .lr .c{grid-row:auto}
+ .pod{grid-template-columns:minmax(0,1fr);gap:8px}
+ .pc,.pc.p1{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;text-align:left;gap:4px 12px;padding:10px 14px}
+ .pc .md,.pc.p1 .md{margin:0;grid-row:span 2;width:36px;height:36px;font-size:18px}
+ .pc .tot,.pc.p1 .tot{grid-column:3;grid-row:1/span 2;font-size:32px}
+ .pc .nm{grid-column:2;grid-row:1}.pc .sub{grid-column:2;grid-row:2}}
+@media(min-width:761px){.lr .cs{display:contents}}
 .note{color:var(--dim);font-size:12px;margin-top:18px}
 @media(max-width:520px){.nav{display:none}.ln .o{width:4.8em}.mh{flex-direction:column;gap:2px}.mh p{text-align:left}}
 </style>
@@ -174,7 +239,9 @@ summary::-webkit-details-marker{display:none}
 
 <section class="band" style="padding-top:0"><div class="wrap">
   <div id="final"></div>
-  <div class="layout">
+  <div id="results" hidden></div>
+  <div id="settleBox"></div>
+  <div class="layout" id="layout">
     <main>
       <section class="form" aria-label="Form guide">
         <div class="fh"><h2 class="disp">Form guide</h2><p>Inside info from Mom and Dad</p></div>
@@ -198,7 +265,6 @@ summary::-webkit-details-marker{display:none}
       <details class="tk" id="m-pos" open>
         <summary class="tks"><h2 class="disp" id="tkh">Open bets</h2><span class="tog" aria-hidden="true"></span></summary>
         <div class="tickets" id="tickets"><div class="empty">Loading the book…</div></div>
-        <div id="settleBox"></div>
       </details>
     </main>
     <div class="dock" id="dock" hidden><span id="dockTxt">Bet slip · 0 of 4 picks</span><button type="button" id="dockBtn">View slip</button></div>
@@ -270,7 +336,7 @@ async function api(params){const u=new URL(API);Object.entries(params).forEach((
 
 const bl=n=>n+(n===1?" bet":" bets");
 const count=fn=>bets.filter(fn).length;
-const potN=()=>count(b=>b.in);
+const potN=()=>count(b=>b.in&&!b.unpaid);
 const wOz=()=>{const l=$("lbs").value,o=$("oz").value;return l===""?null:(+l)*16+(o===""?0:+o)};
 const lIn=()=>$("inch").value===""?null:+$("inch").value;
 const babyName=()=>pick.name===WRITE?$("wname").value.trim():pick.name;
@@ -311,9 +377,49 @@ function render(){
  $("go").textContent=result?"Betting closed":st.miss.length?(st.miss.length===1?"Add "+st.miss[0]:"Add "+st.miss.length+" more"):$("go").dataset.upd?"Update ticket":"Place bet";
  $("venmo").hidden=!$("inpot").checked;
  renderTickets();
+ renderResults(result||(location.hash==="#preview"?SAMPLE:null),!result&&location.hash==="#preview");
 }
 function score(b){if(!result)return null;const dd=Math.abs((parseK(b.date==="later"?"2026-12-23":b.date)-parseK(result.date))/864e5);
  return Math.max(0,10-2*dd)+Math.max(0,10-Math.abs(b.oz-result.oz)/2)+Math.max(0,10-4*Math.abs(b.inch-result.inch))+(b.name.trim().toLowerCase()===String(result.name).trim().toLowerCase()?10:0)}
+
+const SAMPLE={date:"2026-12-12",name:"Callan",oz:126,inch:20};
+function breakdown(b,R){const bd=b.date==="later"?"2026-12-23":b.date;const dd=Math.round(Math.abs((parseK(bd)-parseK(R.date))/864e5));
+ const wd=Math.abs(b.oz-R.oz),ld=Math.abs(b.inch-R.inch),hit=String(b.name).trim().toLowerCase()===String(R.name).trim().toLowerCase();
+ const dp=Math.max(0,10-2*dd),wp=Math.max(0,10-wd/2),lp=Math.max(0,10-4*ld),np=hit?10:0;
+ return {dd,wd,ld,hit,dp,wp,lp,np,tot:dp+wp+lp+np}}
+const f1=x=>Number.isInteger(x)?String(x):x.toFixed(1);
+const lbOz=o=>Math.floor(o/16)+" lb "+(o%16)+" oz";
+function renderResults(R,preview){
+ const el=$("results");if(!R){el.hidden=true;$("layout").hidden=false;return}
+ el.hidden=false;$("layout").hidden=true;$("final").innerHTML="";
+ const rows=bets.map(b=>({...b,...breakdown(b,R),elig:b.in&&!b.unpaid})).sort((a,b)=>b.tot-a.tot||b.dp-a.dp||a.who.localeCompare(b.who));
+ let rk=0,prev=null;rows.forEach((r,i)=>{if(r.tot!==prev){rk=i+1;prev=r.tot}r.rank=rk});
+ const elig=rows.filter(r=>r.elig),pot=elig.length*ENTRY,topT=elig.length?Math.max(...elig.map(r=>r.tot)):null;
+ const winners=elig.filter(r=>r.tot===topT);winners.forEach(w=>w.win=1);
+ const best=k=>rows.length?Math.max(...rows.map(r=>r[k])):0;const B={dp:best("dp"),wp:best("wp"),lp:best("lp")};
+ const who=(k)=>rows.filter(r=>r[k]===B[k]&&B[k]>0).map(r=>r.who);
+ const due=parseK("2026-12-15"),early=Math.round((due-parseK(R.date))/864e5);
+ const award=(t,ns,g)=>`<div class="awc"><small>${t}</small><b>${ns.length?esc(ns.slice(0,3).join(", "))+(ns.length>3?` +${ns.length-3}`:""):"Nobody"}</b><span>${g}</span></div>`;
+ const fr=rows.find(r=>r.dp===B.dp),fw=rows.find(r=>r.wp===B.wp),fl=rows.find(r=>r.lp===B.lp);
+ const hits=rows.filter(r=>r.hit).map(r=>r.who);
+ const pod=rows.slice(0,3);const podOrder=(matchMedia("(max-width:760px)").matches?pod:[pod[1],pod[0],pod[2]]).filter(Boolean);
+ const cell=(lab,g,p,k)=>`<div class="c${p===B[k]&&p>0?" best":""}${p===0?" zero":""}"><em>${lab}</em><span>${esc(g)}</span><i>+${f1(p)}</i></div>`;
+ el.innerHTML=`<div class="rs">
+ ${preview?`<div class="pv">Preview with a made-up result (${esc(fmtD(R.date))}, ${lbOz(R.oz)}, ${R.inch}", ${esc(R.name)}). Real standings post here once he arrives.</div>`:""}
+ <div class="hero"><span class="k">It's a boy · The book is closed</span><h2 class="disp">${esc(R.name)} Bricks</h2>
+  <div class="st"><div><small>Born</small><b>${esc(fmtD(R.date))}</b></div><div><small>Vs. due date</small><b>${early>0?early+" days early":early<0?(-early)+" days late":"Right on time"}</b></div><div><small>Weight</small><b>${lbOz(R.oz)}</b></div><div><small>Length</small><b>${R.inch}"</b></div></div></div>
+ ${winners.length?`<div class="potw"><b>${winners.length>1?"Split pot":"Pot winner"}: ${esc(winners.map(w=>w.who).join(" & "))}</b><span>${winners.length>1?`$${(pot/winners.length).toFixed(2).replace(/\.00$/,"")} each of the`:"Takes the"} $${pot} pot with ${f1(topT)} points</span></div>`:""}
+ ${pod.length?`<div class="pod">${podOrder.map(r=>`<div class="pc p${r.rank<=3?r.rank:3}"><div class="md">${r.rank}</div><div class="nm">${esc(r.who)}</div><div class="tot">${f1(r.tot)}</div><div class="sub">of 40 pts${r.win?" · wins the pot":""}</div></div>`).join("")}</div>`:""}
+ <div class="aw">${award("Closest date",who("dp"),fr?`${fr.dd===0?"Nailed the day":"Off by "+fr.dd+" day"+(fr.dd>1?"s":"")}`:"")}${award("Closest weight",who("wp"),fw?`${fw.wd===0?"Exact weight":"Off by "+fw.wd+" oz"}`:"")}${award("Closest length",who("lp"),fl?`${fl.ld===0?"Exact length":"Off by "+f1(fl.ld)+'"'}`:"")}${award("Called the name",hits,hits.length?"+10 points each":"No one had "+esc(R.name))}</div>
+ <div class="lb"><div class="mh"><h2 class="disp">Final leaderboard</h2><p>${rows.length} bettors · ${elig.length} in the pot</p></div>
+  <div class="lr hd"><span>#</span><span>Bettor</span><span>Date</span><span>Weight</span><span>Length</span><span>Name</span><span style="text-align:right">Pts</span></div>
+  ${rows.map(r=>`<div class="lr${r.rank<=3?" top":""}${r.key===me?" me":""}${r.win?" win":""}"><span class="rk">${r.rank}</span><span class="who">${esc(r.who)}<small class="${r.elig?"in":""}">${r.win?"Pot winner":r.elig?"In the pot":r.in?"Unpaid · not eligible":"Not in the pot"}</small></span>
+   <div class="cs">${cell("Date",r.date==="later"?"Dec 23+":parseK(r.date).toLocaleDateString("en-US",{month:"short",day:"numeric"}),r.dp,"dp")}${cell("Weight",Math.floor(r.oz/16)+"-"+(r.oz%16),r.wp,"wp")}${cell("Length",r.inch+'"',r.lp,"lp")}${cell("Name",r.name,r.np,"np")}</div>
+   <span class="tt">${f1(r.tot)}</span></div>`).join("")}
+ </div>
+ <div class="how"><h3>How points work</h3><ul><li><b>Date:</b> 10 points, minus 2 for each day off</li><li><b>Weight:</b> 10 points, minus 1 for every 2 oz off</li><li><b>Length:</b> 10 points, minus 4 for every inch off</li><li><b>Name:</b> 10 points for an exact match</li><li>Best possible score is 40. Highest score among paid pot entries takes the pot; ties split it.</li></ul></div>
+ </div>`;
+}
 function renderTickets(){
  const list=bets.map(b=>({...b,s:score(b)}));if(result)list.sort((a,b)=>b.s-a.s);
  const win=result&&list.find(b=>b.in);
@@ -376,7 +482,7 @@ async function load(){if(!ready)return;
  try{const r=await api({action:"list"});bets=(r.bets||[]).map(b=>({...b,name:String(b.name||""),oz:+b.oz,inch:+b.inch,in:b.in===true||b.in==="1",unpaid:("paid" in b)&&(b.in===true||b.in==="1")&&!b.paid}));const had=!!result;result=r.result||null;render();if(had!==!!result||location.hash==="#admin"&&!$("sf"))settleForm()}
  catch(_){if(!bets.length)$("tickets").innerHTML=`<div class="empty">Can't reach the book right now. Retrying…</div>`}}
 $("who").value=ls.get("bb_who");$("pin").value=ls.get("bb_pin");me=$("who").value.toLowerCase();
-window.addEventListener("hashchange",settleForm);
+window.addEventListener("hashchange",()=>{settleForm();render()});
 render();settleForm();load();setInterval(load,30000);
 }
 </script>
