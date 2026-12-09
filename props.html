@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Baby Bricks Props</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, the prop bets page of the same family sportsbook
+   IDEA a sportsbook "specials" board: two-way props with odds buttons and a live crowd split under each
+   PICTURE each prop card's crowd split bar, filling as picks come in
+   COLOUR same navy book: slate panels, sportsbook green, gold for featured
+   TYPE Barlow Condensed + Barlow
+   LAYOUT nav, header, name+PIN strip, props in two columns, sticky lock-in bar; phone: one column */
+:root{color-scheme:dark;--bg:#0b1320;--nav:#060c16;--panel:#131d2e;--panel2:#1a2639;--line:#26344b;--ink:#f3f6fa;--dim:#93a1b7;--go:#2bd96b;--gobg:#163a2a;--gold:#ffc93c;--red:#ff5d6c}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;margin:0;padding-bottom:90px}
+.band{padding-block:clamp(16px,2.6vw,32px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;text-transform:uppercase;letter-spacing:.01em}
+.topbar{background:var(--nav);border-bottom:1px solid var(--line);padding-block:10px}
+.topbar .wrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.logo{font:800 26px "Barlow Condensed",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.logo b{color:var(--go)}
+.nav{display:flex;gap:18px;font-weight:600;font-size:14px}
+.nav a{color:var(--dim);text-decoration:none;padding-bottom:4px}
+.nav a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--go)}
+header{background:linear-gradient(180deg,#14233a,var(--bg))}
+header .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 32px}
+.crumb{color:var(--dim);font-size:13px;margin:0 0 6px;font-weight:500}
+.crumb a{color:var(--dim)}
+h1{font-size:clamp(34px,5vw,52px);margin:0}
+.sub{color:var(--dim);margin:6px 0 0;max-width:58ch}
+.stats{display:flex;gap:10px}
+.stats div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 16px;text-align:center}
+.stats b{display:block;font:700 30px "Barlow Condensed",sans-serif;color:var(--gold);line-height:1}
+.stats small{color:var(--dim);font-size:12px;font-weight:600;text-transform:uppercase}
+.me{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:10px;align-items:end;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+label{font-size:12px;font-weight:600;color:var(--dim);display:block;text-transform:uppercase;letter-spacing:.03em}
+input{width:100%;font:16px Barlow,sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);margin-top:3px}
+input:focus{outline:2px solid var(--go);outline-offset:-1px}
+.me p{grid-column:1/-1;margin:0;color:var(--dim);font-size:13px}
+.ghost{min-height:42px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;font:700 15px Barlow,sans-serif;padding:0 14px;cursor:pointer}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pc{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.pc .hd{padding:12px 16px 10px;background:var(--panel2);border-bottom:1px solid var(--line)}
+.pc h2{margin:0;font-size:21px}
+.pc .hd p{margin:2px 0 0;color:var(--dim);font-size:13px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px 16px 8px}
+.op{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:8px;padding:10px 12px;min-height:50px;font:600 15px Barlow,sans-serif;cursor:pointer;text-align:left}
+.op b{font:700 19px "Barlow Condensed",sans-serif;color:var(--go);white-space:nowrap}
+.op:hover{border-color:var(--go)}
+.op.on{background:var(--go);border-color:var(--go);color:#06210f}
+.op.on b{color:#06210f}
+.op.win{box-shadow:0 0 0 2px var(--gold)}
+.op:disabled{cursor:default}
+.split{padding:0 16px 14px;margin-top:auto}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--line)}
+.bar i{display:block;background:var(--go)}
+.bar i+i{background:#4b5e7c}
+.split small{display:flex;justify-content:space-between;color:var(--dim);font-size:12px;margin-top:5px;gap:8px}
+.res{margin:0 16px 12px;font-weight:700;color:var(--gold);font-size:14px}
+.lockbar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--nav);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.lockbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lockbar span{font-weight:600}
+.lockbar small{display:block;color:var(--dim);font-size:13px;font-weight:500}
+.btn{min-height:48px;border:0;border-radius:8px;background:var(--go);color:#06210f;font:800 19px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.03em;padding:0 22px;cursor:pointer;white-space:nowrap}
+.btn:disabled{opacity:.45;cursor:default}
+.lb{background:var(--panel);border:1px solid var(--gold);border-radius:10px;margin-bottom:14px;overflow:hidden}
+.lb .hd{display:flex;justify-content:space-between;align-items:baseline;padding:12px 16px;background:var(--panel2)}
+.lb h2{margin:0;font-size:22px;color:var(--gold)}
+.lb .hd p{margin:0;color:var(--dim);font-size:13px}
+.lr{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 16px;border-top:1px solid var(--line)}
+.lr .rk{font:800 22px "Barlow Condensed",sans-serif;color:var(--dim)}
+.lr.top .rk,.lr.top .sc{color:var(--gold)}
+.lr .nm{font-weight:700}
+.lr .sc{font:800 24px "Barlow Condensed",sans-serif}
+.lr .sc small{font-size:14px;color:var(--dim)}
+.note{color:var(--dim);font-size:12px;margin-top:18px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.me{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.me .ghost{grid-column:1/-1}}
+@media(max-width:520px){.nav a:not(.on):not(.pb){display:none}.stats div{padding:8px 12px}.btn{padding:0 16px;font-size:17px}}
+</style>
+</head>
+<body>
+<div class="topbar band"><div class="wrap"><a class="logo" href="./">Bricks<b>Book</b></a><nav class="nav"><a href="./" class="pb">Births</a><a href="props.html" class="on">Prop bets</a></nav></div></div>
+<header class="band"><div class="wrap">
+  <div>
+    <p class="crumb"><a href="./">Births › Bricks Family › Boy No. 3</a> › Props</p>
+    <h1 class="disp">Delivery room props</h1>
+    <p class="sub">Just for laughs, no money. Pick a side on every prop, lock in with your name and a PIN, and see how the family is leaning. Most correct picks wins bragging rights.</p>
+  </div>
+  <div class="stats"><div><b id="sN">0</b><small>Players</small></div><div><b id="sP">13</b><small>Props</small></div></div>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div id="board"></div>
+  <form class="me" id="me" novalidate>
+    <div><label for="who">Your name</label><input id="who" maxlength="30" placeholder="Uncle Pete" autocomplete="name"></div>
+    <div><label for="pin">4-digit PIN</label><input id="pin" inputmode="numeric" maxlength="4" placeholder="1234"></div>
+    <button type="button" class="ghost" id="loadMine">Load my picks</button>
+    <p>Same name and PIN lets you change your picks until he arrives. Can be the same PIN as your main bet.</p>
+  </form>
+  <div class="grid" id="grid"></div>
+  <p class="note">For entertainment only. Mom and Dad have final say on every result, especially the double delivery.</p>
+</div></section>
+
+<div class="lockbar" id="lockbar"><div class="wrap"><span id="lbTxt">0 of 13 picked<small>Pick a side on every prop</small></span><button class="btn" id="go" type="button" disabled>Lock in props</button></div></div>
+
+<script>
+{
+const API="https://script.google.com/macros/s/AKfycbypnqF2-xr1B6bV7eV9YyttbEhA17fylwMd3Nm-Pb_805Q79ol_pUWeXkffrqp-u9FbZg/exec";
+const PROPS=[
+ {id:"pushes",q:"Pushes",d:"How many pushes until he's out",o:[["Over 9.5","-115"],["Under 9.5","-105"]]},
+ {id:"double",q:"Double delivery",d:"A little bonus delivery while pushing",o:[["Yes","+140"],["No","-170"]]},
+ {id:"hair",q:"Full head of hair",d:"More than fuzz",o:[["Yes","-130"],["No","+110"]]},
+ {id:"cry",q:"Time to first cry",d:"Seconds after he's out",o:[["Over 10.5 sec","+120"],["Under 10.5 sec","-140"]]},
+ {id:"dad",q:"Dad cries",d:"Cooper sheds a tear in the delivery room",o:[["Yes","-200"],["No","+165"]]},
+ {id:"mom",q:"Mom says \"never again\"",d:"Within the first hour",o:[["Yes","+200"],["No","-250"]]},
+ {id:"nurses",q:"Nurses in the room",d:"At the moment he's born",o:[["Over 2.5","-120"],["Under 2.5","+100"]]},
+ {id:"labor",q:"Hospital to birth",d:"Hours from check-in to delivery",o:[["Over 5.5 hrs","+105"],["Under 5.5 hrs","-125"]]},
+ {id:"time",q:"Born by day or night",d:"Day is 7 am to 7 pm",o:[["Day","-120"],["Night","+100"]]},
+ {id:"heavy",q:"Heavier than both brothers",d:"Tops Brady's 7 lb 15 oz",o:[["Yes","+115"],["No","-135"]]},
+ {id:"pee",q:"Pees on someone",d:"Within the first 24 hours",o:[["Yes","+150"],["No","-180"]]},
+ {id:"holder",q:"First brother to hold him",d:"Brady or Rory",o:[["Brady","-110"],["Rory","-110"]]},
+ {id:"eyes",q:"Eyes open in first photo",d:"The first one posted to the family",o:[["Yes","-110"],["No","-110"]]}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ls={get:k=>{try{return localStorage.getItem(k)||""}catch(_){return ""}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}}};
+async function api(params){const u=new URL(API);Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,v));const r=await fetch(u);if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}
+let entries=[],results={},picks={},busy=false,msg="",backend=true,closed=false;
+
+function render(){
+ const done=Object.keys(results).length>0;closed=done;
+ $("sN").textContent=entries.length;$("sP").textContent=PROPS.length;
+ $("grid").innerHTML=PROPS.map(p=>{
+  const tally=p.o.map(([l])=>entries.filter(e=>e.picks&&e.picks[p.id]===l).length),tot=tally[0]+tally[1];
+  const pct=i=>tot?Math.round(tally[i]/tot*100):50;
+  return `<div class="pc"><div class="hd"><h2 class="disp">${esc(p.q)}</h2><p>${esc(p.d)}</p></div>
+  <div class="opts">${p.o.map(([l,o])=>`<button type="button" class="op${picks[p.id]===l?" on":""}${results[p.id]===l?" win":""}" data-p="${p.id}" data-v="${esc(l)}"${closed?" disabled":""}><span>${esc(l)}</span><b>${o}</b></button>`).join("")}</div>
+  ${results[p.id]?`<p class="res">Result: ${esc(results[p.id])}</p>`:""}
+  <div class="split"><div class="bar"><i style="width:${pct(0)}%"></i><i style="width:${pct(1)}%"></i></div><small><span>${pct(0)}% ${esc(p.o[0][0])}</span><span>${tot} pick${tot===1?"":"s"}</span><span>${pct(1)}% ${esc(p.o[1][0])}</span></small></div></div>`}).join("");
+ const n=PROPS.filter(p=>picks[p.id]).length,who=$("who").value.trim(),pin=$("pin").value.trim();
+ const need=[];if(n<PROPS.length)need.push((PROPS.length-n)+" more prop"+(PROPS.length-n===1?"":"s"));if(!who)need.push("your name");if(!/^\d{4}$/.test(pin))need.push("a 4-digit PIN");
+ $("lbTxt").innerHTML=closed?`Props are settled<small>See the leaderboard up top</small>`:`${n} of ${PROPS.length} picked<small>${esc(msg||(need.length?"Still need "+need.join(", "):"Ready to lock in"))}</small>`;
+ $("go").disabled=closed||busy||!backend||need.length>0;
+ $("go").textContent=entries.some(e=>e.key===who.toLowerCase())?"Update props":"Lock in props";
+ $("lockbar").hidden=closed;
+ // results board
+ if(done){const rows=entries.map(e=>({who:e.who,c:PROPS.filter(p=>results[p.id]&&e.picks&&e.picks[p.id]===results[p.id]).length})).sort((a,b)=>b.c-a.c||a.who.localeCompare(b.who));
+  const settled=PROPS.filter(p=>results[p.id]).length;let rk=0,pv=null;rows.forEach((r,i)=>{if(r.c!==pv){rk=i+1;pv=r.c}r.rk=rk});
+  $("board").innerHTML=`<div class="lb"><div class="hd"><h2 class="disp">Props leaderboard</h2><p>${settled} of ${PROPS.length} props settled</p></div>${rows.map(r=>`<div class="lr${r.rk===1?" top":""}"><span class="rk">${r.rk}</span><span class="nm">${esc(r.who)}</span><span class="sc">${r.c}<small>/${settled}</small></span></div>`).join("")}</div>`;
+ }else $("board").innerHTML="";
+}
+document.addEventListener("click",e=>{const t=e.target.closest(".op");if(!t||closed)return;picks[t.dataset.p]=t.dataset.v;msg="";render()});
+["who","pin"].forEach(id=>$(id).addEventListener("input",()=>{msg="";render()}));
+$("loadMine").addEventListener("click",()=>{const k=$("who").value.trim().toLowerCase();const e=entries.find(x=>x.key===k);
+ if(e&&e.picks){picks={...e.picks};msg="Loaded your picks. Change any and tap Update."}else msg="No props saved under that name yet.";render()});
+$("go").addEventListener("click",async()=>{const who=$("who").value.trim(),pin=$("pin").value.trim();busy=true;msg="Locking in…";render();
+ try{const r=await api({action:"prop",who,pin,picks:JSON.stringify(picks)});
+  if(r.ok){ls.set("bb_who",who);ls.set("bb_pin",pin);msg=r.updated?"Props updated.":"You're locked in. Good luck!";await load()}
+  else msg=r.error||"That didn't save. Try again."}
+ catch(_){msg="Couldn't reach the book. Try again in a minute."}
+ busy=false;render()});
+async function load(){try{const r=await api({action:"props"});
+  if(!r.ok||!Array.isArray(r.entries)){backend=false;msg="Props open soon. The book is being set up.";render();return}
+  backend=true;entries=r.entries.map(e=>({...e,picks:typeof e.picks==="string"?(()=>{try{return JSON.parse(e.picks)}catch(_){return {}}})():e.picks||{}}));results=r.results||{};render()}
+ catch(_){msg="Can't reach the book right now. Retrying…";render()}}
+$("who").value=ls.get("bb_who");$("pin").value=ls.get("bb_pin");
+render();load();setInterval(load,30000);
+}
+</script>
+</body>
+</html>

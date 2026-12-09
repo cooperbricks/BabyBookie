@@ -221,6 +221,10 @@ summary::-webkit-details-marker{display:none}
  .pc .tot,.pc.p1 .tot{grid-column:3;grid-row:1/span 2;font-size:32px}
  .pc .nm{grid-column:2;grid-row:1}.pc .sub{grid-column:2;grid-row:2}}
 @media(min-width:761px){.lr .cs{display:contents}}
+.promo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 12px;background:linear-gradient(90deg,var(--gobg),var(--panel));border:1px solid var(--go);border-radius:10px;padding:12px 16px;margin-bottom:14px;color:var(--ink);text-decoration:none}
+.promo b{display:block;font:800 22px "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--go)}
+.promo span{color:var(--dim);font-size:14px}
+.promo i{flex:none;font-style:normal;background:var(--go);color:#06210f;border-radius:8px;padding:9px 14px;font:800 16px "Barlow Condensed",sans-serif;text-transform:uppercase;white-space:nowrap}
 .note{color:var(--dim);font-size:12px;margin-top:18px}
 @media(max-width:520px){.nav{display:none}.ln .o{width:4.8em}.mh{flex-direction:column;gap:2px}.mh p{text-align:left}}
 .slip.locked .sbody>*:not(.closed){display:none!important}.closed{margin:0;padding:14px;border:1px solid var(--gold);border-radius:8px;color:var(--dim);font-size:15px;line-height:1.4}.closed b{color:var(--gold);display:block;font:800 22px "Barlow Condensed",sans-serif;text-transform:uppercase}
@@ -228,7 +232,7 @@ summary::-webkit-details-marker{display:none}
 </head>
 <body>
 
-<div class="topbar band"><div class="wrap"><span class="logo">Bricks<b>Book</b></span><nav class="nav"><span>Featured</span><span class="on">Births</span><span>Little League</span><span>Fantasy Golf</span></nav><span class="live">Live</span></div></div>
+<div class="topbar band"><div class="wrap"><span class="logo">Bricks<b>Book</b></span><nav class="nav"><span class="on">Births</span><a href="props.html" style="color:var(--dim);text-decoration:none">Prop bets</a><span>Little League</span><span>Fantasy Golf</span></nav><span class="live">Live</span></div></div>
 <header class="band"><div class="wrap">
   <div>
     <p class="crumb">Births &rsaquo; Bricks Family &rsaquo; Boy No. 3</p>
@@ -244,6 +248,7 @@ summary::-webkit-details-marker{display:none}
   <div id="settleBox"></div>
   <div class="layout" id="layout">
     <main>
+      <a class="promo" href="props.html"><span><b>Prop bets are open</b>Pushes, hair, first cry and more. Just for laughs.</span><i>Play →</i></a>
       <section class="form" aria-label="Form guide">
         <div class="fh"><h2 class="disp">Form guide</h2><p>Inside info from Mom and Dad</p></div>
         <div class="scroll"><table>
