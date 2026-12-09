@@ -223,6 +223,7 @@ summary::-webkit-details-marker{display:none}
 @media(min-width:761px){.lr .cs{display:contents}}
 .note{color:var(--dim);font-size:12px;margin-top:18px}
 @media(max-width:520px){.nav{display:none}.ln .o{width:4.8em}.mh{flex-direction:column;gap:2px}.mh p{text-align:left}}
+.slip.locked .sbody>*:not(.closed){display:none!important}.closed{margin:0;padding:14px;border:1px solid var(--gold);border-radius:8px;color:var(--dim);font-size:15px;line-height:1.4}.closed b{color:var(--gold);display:block;font:800 22px "Barlow Condensed",sans-serif;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -271,7 +272,7 @@ summary::-webkit-details-marker{display:none}
     <aside class="side">
       <form class="slip" id="slip" novalidate>
         <div class="mh"><h2 class="disp">Bet slip</h2><p id="legs">0 of 4 picks</p></div>
-        <div class="sbody">
+        <div class="sbody"><p class="closed" id="closed" hidden><b>Betting is closed.</b> The book is locked. No new tickets, changes or deletions. Good luck!</p>
           <div class="picks" id="picks"></div>
           <div class="fg">
             <div class="full"><label for="who">Your name</label><input id="who" maxlength="30" placeholder="Uncle Pete" autocomplete="name"></div>
@@ -297,6 +298,7 @@ summary::-webkit-details-marker{display:none}
 
 <script>
 {
+const LOCKED=true; // betting closed: no new, changed or deleted tickets
 const DUE=new Date(2026,11,15), DAYS=15, ENTRY=5, WRITE="__write";
 const NAMES=[["Callum",.12],["Bodie",.11],["Barrett",.10],["Callan",.09],["Callaway",.07],["Harrison",.07],["Crosby",.06],["Adler",.06],["Merritt",.06],["Fletcher",.06],["Jonah",.05],["Holden",.05],["Harlan",.04],["Winslow",.03],["Sonny",.04],["Brane",.04],["Mackenzie",.03],["Denny",.03],["Brewer",.03],["Deux",.02],["Dankler",.02],["Sandy",.015],["Timmy",.015]];
 const WRITE_P=.05;
@@ -372,8 +374,8 @@ function render(){
  setS("sl",st.legs.length,st.legs.length?L+'" '+(lb?odds(lb.p):""):"","Inches");
  setS("sn",st.legs.name,st.legs.name?st.nm+" "+(nn?odds(nn[1]):""):"","Lines move as bets come in");
  $("dockTxt").textContent=st.n===4?"Bet slip · 4 picks ready":`Bet slip · ${st.n} of 4 picks`;
- $("legs").textContent=st.n===4?"4-leg parlay":`${st.n} of 4 picks`;
- $("go").disabled=busy||!!result||!ready||st.miss.length>0;
+ $("legs").textContent=LOCKED?"Locked":st.n===4?"4-leg parlay":`${st.n} of 4 picks`;
+ $("go").disabled=LOCKED||busy||!!result||!ready||st.miss.length>0;
  $("go").textContent=result?"Betting closed":st.miss.length?(st.miss.length===1?"Add "+st.miss[0]:"Add "+st.miss.length+" more"):$("go").dataset.upd?"Update ticket":"Place bet";
  $("venmo").hidden=!$("inpot").checked;
  renderTickets();
@@ -452,7 +454,7 @@ $("fname").addEventListener("change",()=>{pick.name=$("fname").value;render();if
 ["lbs","oz","inch","who","pin","wname"].forEach(id=>$(id).addEventListener("input",render));
 $("inpot").addEventListener("change",render);
 
-$("slip").addEventListener("submit",async e=>{e.preventDefault();const st=state();
+$("slip").addEventListener("submit",async e=>{e.preventDefault();if(LOCKED)return;const st=state();
  if(st.miss.length){$("msg").textContent="Still need: "+st.miss.join(", ")+".";return}
  busy=true;render();$("msg").textContent="Placing bet…";
  try{const r=await api({action:"bet",who:st.who,pin:st.pin,date:pick.date,oz:st.w,inch:st.L,name:st.nm,in:$("inpot").checked?"1":""});
@@ -462,7 +464,7 @@ $("slip").addEventListener("submit",async e=>{e.preventDefault();const st=state(
  catch(err){$("msg").textContent="Couldn't reach the book. Try again in a minute."}
  busy=false;render()});
 
-$("del").addEventListener("click",async()=>{const b=$("del"),who=$("who").value.trim(),pin=$("pin").value.trim();
+$("del").addEventListener("click",async()=>{if(LOCKED)return;const b=$("del"),who=$("who").value.trim(),pin=$("pin").value.trim();
  if(!ready||!who||!/^\d{4}$/.test(pin)){$("msg").textContent="Enter the name and PIN on the ticket you want to delete.";return}
  if(!b.classList.contains("arm")){b.classList.add("arm");b.textContent="Tap again to delete "+who+"'s ticket";setTimeout(()=>{b.classList.remove("arm");b.textContent="Delete my ticket"},4000);return}
  b.classList.remove("arm");b.textContent="Delete my ticket";$("msg").textContent="Deleting…";
@@ -481,6 +483,7 @@ function settleForm(){if(location.hash!=="#admin"){$("settleBox").innerHTML="";r
 async function load(){if(!ready)return;
  try{const r=await api({action:"list"});bets=(r.bets||[]).map(b=>({...b,name:String(b.name||""),oz:+b.oz,inch:+b.inch,in:b.in===true||b.in==="1",unpaid:("paid" in b)&&(b.in===true||b.in==="1")&&!b.paid}));const had=!!result;result=r.result||null;render();if(had!==!!result||location.hash==="#admin"&&!$("sf"))settleForm()}
  catch(_){if(!bets.length)$("tickets").innerHTML=`<div class="empty">Can't reach the book right now. Retrying…</div>`}}
+if(LOCKED){$("slip").classList.add("locked");$("closed").hidden=false;$("legs").textContent="Locked";dockObs.disconnect();$("dock").hidden=true;document.querySelectorAll("#slip input,#slip select,#slip button").forEach(x=>x.disabled=true)}
 $("who").value=ls.get("bb_who");$("pin").value=ls.get("bb_pin");me=$("who").value.toLowerCase();
 window.addEventListener("hashchange",()=>{settleForm();render()});
 render();settleForm();load();setInterval(load,30000);
