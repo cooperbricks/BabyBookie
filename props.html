@@ -64,7 +64,8 @@ input:focus{outline:2px solid var(--go);outline-offset:-1px}
 .res{margin:0 16px 12px;font-weight:700;color:var(--gold);font-size:14px}
 .lockbar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--nav);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .lockbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.lockbar span{font-weight:600}
+.lockbar span{font-weight:600;flex:1;min-width:0}
+.lockbar .btn{flex:none}
 .lockbar small{display:block;color:var(--dim);font-size:13px;font-weight:500}
 .btn{min-height:48px;border:0;border-radius:8px;background:var(--go);color:#06210f;font:800 19px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.03em;padding:0 22px;cursor:pointer;white-space:nowrap}
 .btn:disabled{opacity:.45;cursor:default}
@@ -78,6 +79,9 @@ input:focus{outline:2px solid var(--go);outline-offset:-1px}
 .lr .nm{font-weight:700}
 .lr .sc{font:800 24px "Barlow Condensed",sans-serif}
 .lr .sc small{font-size:14px;color:var(--dim)}
+.poop{position:fixed;left:50%;top:50%;z-index:50;font-size:120px;line-height:1;pointer-events:none;transform:translate(-50%,-50%) scale(.1);animation:zoom 1.3s cubic-bezier(.2,.7,.3,1) forwards;filter:drop-shadow(0 10px 30px rgba(0,0,0,.5))}
+@keyframes zoom{0%{transform:translate(-50%,-50%) scale(.1) rotate(-30deg);opacity:0}25%{opacity:1}60%{transform:translate(-50%,-50%) scale(1.6) rotate(10deg);opacity:1}100%{transform:translate(-50%,-50%) scale(9) rotate(0);opacity:0}}
+@media(prefers-reduced-motion:reduce){.poop{animation:fade 1.2s forwards;transform:translate(-50%,-50%)}@keyframes fade{0%,70%{opacity:1}100%{opacity:0}}}
 .note{color:var(--dim);font-size:12px;margin-top:18px}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.me{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.me .ghost{grid-column:1/-1}}
 @media(max-width:520px){.nav a:not(.on):not(.pb){display:none}.stats div{padding:8px 12px}.btn{padding:0 16px;font-size:17px}}
@@ -143,8 +147,8 @@ function render(){
   ${results[p.id]?`<p class="res">Result: ${esc(results[p.id])}</p>`:""}
   <div class="split"><div class="bar"><i style="width:${pct(0)}%"></i><i style="width:${pct(1)}%"></i></div><small><span>${pct(0)}% ${esc(p.o[0][0])}</span><span>${tot} pick${tot===1?"":"s"}</span><span>${pct(1)}% ${esc(p.o[1][0])}</span></small></div></div>`}).join("");
  const n=PROPS.filter(p=>picks[p.id]).length,who=$("who").value.trim(),pin=$("pin").value.trim();
- const need=[];if(n<PROPS.length)need.push((PROPS.length-n)+" more prop"+(PROPS.length-n===1?"":"s"));if(!who)need.push("your name");if(!/^\d{4}$/.test(pin))need.push("a 4-digit PIN");
- $("lbTxt").innerHTML=closed?`Props are settled<small>See the leaderboard up top</small>`:`${n} of ${PROPS.length} picked<small>${esc(msg||(need.length?"Still need "+need.join(", "):"Ready to lock in"))}</small>`;
+ const need=[];if(n<PROPS.length)need.push((PROPS.length-n)+" prop"+(PROPS.length-n===1?"":"s"));if(!who)need.push("name");if(!/^\d{4}$/.test(pin))need.push("PIN");
+ $("lbTxt").innerHTML=closed?`Props are settled<small>See the leaderboard up top</small>`:`${n} of ${PROPS.length} picked<small>${esc(msg||(need.length?"Need: "+need.join(", "):"Ready to lock in"))}</small>`;
  $("go").disabled=closed||busy||!backend||need.length>0;
  $("go").textContent=entries.some(e=>e.key===who.toLowerCase())?"Update props":"Lock in props";
  $("lockbar").hidden=closed;
@@ -154,7 +158,8 @@ function render(){
   $("board").innerHTML=`<div class="lb"><div class="hd"><h2 class="disp">Props leaderboard</h2><p>${settled} of ${PROPS.length} props settled</p></div>${rows.map(r=>`<div class="lr${r.rk===1?" top":""}"><span class="rk">${r.rk}</span><span class="nm">${esc(r.who)}</span><span class="sc">${r.c}<small>/${settled}</small></span></div>`).join("")}</div>`;
  }else $("board").innerHTML="";
 }
-document.addEventListener("click",e=>{const t=e.target.closest(".op");if(!t||closed)return;picks[t.dataset.p]=t.dataset.v;msg="";render()});
+function poop(){const el=document.createElement("div");el.className="poop";el.textContent="\u{1F4A9}";el.setAttribute("aria-hidden","true");document.body.appendChild(el);setTimeout(()=>el.remove(),1400)}
+document.addEventListener("click",e=>{const t=e.target.closest(".op");if(!t||closed)return;const was=picks[t.dataset.p];picks[t.dataset.p]=t.dataset.v;msg="";render();if(t.dataset.p==="double"&&t.dataset.v==="Yes"&&was!=="Yes")poop()});
 ["who","pin"].forEach(id=>$(id).addEventListener("input",()=>{msg="";render()}));
 $("loadMine").addEventListener("click",()=>{const k=$("who").value.trim().toLowerCase();const e=entries.find(x=>x.key===k);
  if(e&&e.picks){picks={...e.picks};msg="Loaded your picks. Change any and tap Update."}else msg="No props saved under that name yet.";render()});
